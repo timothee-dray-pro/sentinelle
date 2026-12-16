@@ -4,7 +4,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY sentinelle_simulator ./sentinelle_simulator
-RUN useradd --system --uid 10002 simulator \
+RUN useradd --system --create-home --uid 10002 simulator \
     && mkdir -p /var/log/sentinelle /var/lib/sentinelle/ground-truth \
     && chown simulator /var/log/sentinelle /var/lib/sentinelle/ground-truth
 ENV SIMULATOR_LOG_DIR=/var/log/sentinelle SIMULATOR_TRUTH_DIR=/var/lib/sentinelle/ground-truth
