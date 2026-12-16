@@ -37,3 +37,6 @@ runtime/
 .idea/
 .vscode/
 *.swp
+
+# Demo GIF intermediate frames
+docs/demo/frames/

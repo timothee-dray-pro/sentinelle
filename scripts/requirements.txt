@@ -1,0 +1,2 @@
+# Documentation tooling (demo GIF assembly).
+pillow==13.0.0
