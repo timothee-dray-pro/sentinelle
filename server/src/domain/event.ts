@@ -1,5 +1,6 @@
 import { isIP } from "node:net";
 import { z } from "zod";
+import "./zod-locale.js";
 
 /** IPv4 or IPv6 address (a refined string, documented as a single OpenAPI type). */
 export const ipAddressSchema = z

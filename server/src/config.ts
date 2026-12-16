@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
+import "./domain/zod-locale.js";
 
 /** Placeholder shipped in .env.example: refused in production. */
 export const PLACEHOLDER_SESSION_SECRET = "change-me-with-at-least-32-random-characters";

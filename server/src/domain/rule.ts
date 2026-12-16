@@ -1,6 +1,7 @@
 import { BlockList, isIP } from "node:net";
 import { LineCounter, parseDocument, isNode } from "yaml";
 import { z } from "zod";
+import "./zod-locale.js";
 
 export const severities = ["low", "medium", "high", "critical"] as const;
 export type Severity = (typeof severities)[number];

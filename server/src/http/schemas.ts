@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "../domain/zod-locale.js";
 import { incidentStatuses } from "../domain/alert.js";
 import { eventSources, ipAddressSchema } from "../domain/event.js";
 import { severities } from "../domain/rule.js";
