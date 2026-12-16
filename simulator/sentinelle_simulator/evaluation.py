@@ -30,6 +30,12 @@ SOURCES = {
     "app.log": ("app", "app-01", "app"),
 }
 
+MISSED_EXPLANATIONS = {
+    "brute-force-10": "20 essais espacés de 20 à 40 s : jamais plus de 3 échecs dans la fenêtre de 60 s, "
+    "alors que le seuil est de 10.",
+    "directory-scan-10": "une requête toutes les 4 à 8 s : au plus 15 chemins en 404 par minute, sous le seuil de 20.",
+}
+
 KIND_EXPLANATIONS = {
     "forgetful_user": (
         "Utilisateur légitime qui s'est trompé de mot de passe plusieurs fois avant de réussir. "
@@ -143,7 +149,13 @@ def score_dataset(name: str, dataset: Path, events_files: list[Path], output: di
         prefix = SOURCES[label["file"]][2]
         labels[f"{prefix}-{label['line']:06d}"] = label
 
-    event_ids = {json.loads(line)["id"] for path in events_files for line in path.read_text().splitlines()}
+    # Event time as seen by the engine (nginx logs have a one-second resolution).
+    event_times: dict[str, datetime] = {}
+    for path in events_files:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            event = json.loads(line)
+            event_times[event["id"]] = _parse_time(event["timestamp"])
+    event_ids = set(event_times)
     instances: dict[str, Instance] = {}
     for event_id, label in labels.items():
         if not label["is_attack"] or event_id not in event_ids:
@@ -152,7 +164,7 @@ def score_dataset(name: str, dataset: Path, events_files: list[Path], output: di
             label["instance_id"], Instance(label["instance_id"], label["scenario_id"], label["technique"])
         )
         instance.event_ids.add(event_id)
-        ts = _parse_time(label["timestamp"])
+        ts = event_times[event_id]
         instance.first_seen = ts if instance.first_seen is None else min(instance.first_seen, ts)
 
     by_event: dict[str, list[Instance]] = defaultdict(list)
@@ -305,16 +317,24 @@ def render_markdown(
         "",
         "### Instances manquées",
         "",
-        "Les deux instances manquées sont des variantes **lentes**, ajoutées exprès au jeu de données pour mesurer "
-        "la limite des règles à fenêtre glissante :",
-        "",
-        "- `brute-force-10` : 20 essais espacés de 20 à 40 s. Jamais plus de 3 échecs dans la fenêtre de 60 s, "
-        "alors que le seuil est de 10.",
-        "- `directory-scan-10` : une requête toutes les 4 à 8 s. Au plus 15 chemins en 404 par minute, sous le "
-        "seuil de 20.",
-        "",
-        "Les détecter demanderait une seconde règle sur une fenêtre longue (par exemple 50 échecs en 1 h) avec une "
-        "sévérité plus basse. Ce compromis est documenté dans le README (limites connues).",
+    ]
+    missed_ids = [m for row in rows for m in row["missed"]]
+    if not missed_ids:
+        out.append("Aucune instance manquée.")
+    else:
+        out += [
+            "Les instances manquées sont des variantes **lentes**, ajoutées exprès au jeu de données pour mesurer "
+            "la limite des règles à fenêtre glissante :",
+            "",
+        ]
+        for instance_id in missed_ids:
+            out.append(f"- `{instance_id}` : {MISSED_EXPLANATIONS.get(instance_id, 'non expliquée, à analyser.')}")
+        out += [
+            "",
+            "Les détecter demanderait une seconde règle sur une fenêtre longue (par exemple 50 échecs en 1 h) avec "
+            "une sévérité plus basse. Ce compromis est documenté dans le README (limites connues).",
+        ]
+    out += [
         "",
         "## Faux positifs analysés un par un",
         "",

@@ -1,0 +1,104 @@
+{
+  "detection_rate": 0.9714,
+  "detected": 68,
+  "instances": 70,
+  "false_alert_rate": 0.0069,
+  "false_alerts_control": 3,
+  "techniques": [
+    {
+      "scenario": "brute-force",
+      "title": "Brute force SSH / web",
+      "technique": "T1110",
+      "instances": 10,
+      "detected": 9,
+      "rate": 0.9,
+      "mean_delay_s": 16.5,
+      "missed": [
+        "brute-force-10"
+      ],
+      "rules": [
+        "brute-force"
+      ]
+    },
+    {
+      "scenario": "password-spraying",
+      "title": "Password spraying",
+      "technique": "T1110.003",
+      "instances": 10,
+      "detected": 10,
+      "rate": 1.0,
+      "mean_delay_s": 64.8,
+      "missed": [],
+      "rules": [
+        "password-spraying"
+      ]
+    },
+    {
+      "scenario": "directory-scan",
+      "title": "Scan de répertoires",
+      "technique": "T1595.003",
+      "instances": 10,
+      "detected": 9,
+      "rate": 0.9,
+      "mean_delay_s": 5.1,
+      "missed": [
+        "directory-scan-10"
+      ],
+      "rules": [
+        "directory-scan"
+      ]
+    },
+    {
+      "scenario": "sql-injection",
+      "title": "Injection SQL",
+      "technique": "T1190",
+      "instances": 10,
+      "detected": 10,
+      "rate": 1.0,
+      "mean_delay_s": 0.0,
+      "missed": [],
+      "rules": [
+        "sql-injection"
+      ]
+    },
+    {
+      "scenario": "path-traversal",
+      "title": "Traversée de chemin",
+      "technique": "T1083",
+      "instances": 10,
+      "detected": 10,
+      "rate": 1.0,
+      "mean_delay_s": 0.0,
+      "missed": [],
+      "rules": [
+        "path-traversal"
+      ]
+    },
+    {
+      "scenario": "success-after-failures",
+      "title": "Succès après échecs multiples",
+      "technique": "T1078",
+      "instances": 10,
+      "detected": 10,
+      "rate": 1.0,
+      "mean_delay_s": 26.5,
+      "missed": [],
+      "rules": [
+        "success-after-failures"
+      ]
+    },
+    {
+      "scenario": "exfiltration",
+      "title": "Exfiltration via requête interne (SSRF)",
+      "technique": "T1090",
+      "instances": 10,
+      "detected": 10,
+      "rate": 1.0,
+      "mean_delay_s": 0.5,
+      "missed": [],
+      "rules": [
+        "internal-request"
+      ]
+    }
+  ]
+}
