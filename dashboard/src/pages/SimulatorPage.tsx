@@ -5,7 +5,10 @@ import { EmptyState, ErrorMessage, PageHeader, Spinner } from "../components/ui"
 import { formatTime } from "../lib/format";
 import { mitreUrl } from "../lib/labels";
 
-function ScenarioCard({ scenario }: { scenario: Scenario }) {
+/** RFC 5737 documentation ranges, the only ones the simulator accepts. */
+export const DOCUMENTATION_IP = /^(192\.0\.2|198\.51\.100|203\.0\.113)\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/;
+
+function ScenarioCard({ scenario, attackerIp }: { scenario: Scenario; attackerIp?: string }) {
   const [variant, setVariant] = useState(scenario.variants[0] ?? "default");
   const run = useRunScenario();
   const selectId = `variant-${scenario.id}`;
@@ -34,7 +37,7 @@ function ScenarioCard({ scenario }: { scenario: Scenario }) {
             </select>
           </div>
         )}
-        <button type="button" className="btn-primary" disabled={run.isPending} onClick={() => run.mutate({ id: scenario.id, variant })} aria-label={`Lancer le scénario ${scenario.title}`}>
+        <button type="button" className="btn-primary" disabled={run.isPending} onClick={() => run.mutate({ id: scenario.id, variant, attackerIp })} aria-label={`Lancer le scénario ${scenario.title}`}>
           {run.isPending ? "Écriture…" : "Lancer"}
         </button>
       </div>
@@ -52,6 +55,8 @@ export function SimulatorPage() {
   const scenarios = useScenarios();
   const runs = useRuns();
   const benign = useBenignTraffic();
+  const [ip, setIp] = useState("");
+  const ipValid = ip === "" || DOCUMENTATION_IP.test(ip);
   return (
     <>
       <PageHeader
@@ -68,11 +73,32 @@ export function SimulatorPage() {
           {benign.data.lines} lignes de trafic légitime écrites.
         </p>
       )}
+      <div className="card mb-4 flex flex-wrap items-end gap-3 p-4">
+        <div className="min-w-56 flex-1">
+          <label htmlFor="attacker-ip" className="label">
+            Adresse de l'attaquant (facultative)
+          </label>
+          <input
+            id="attacker-ip"
+            className="field font-mono"
+            placeholder="203.0.113.66"
+            value={ip}
+            aria-invalid={!ipValid}
+            aria-describedby="attacker-ip-help"
+            onChange={(e) => setIp(e.target.value.trim())}
+          />
+        </div>
+        <p id="attacker-ip-help" className={`text-sm sm:max-w-md ${ipValid ? "text-muted" : "font-medium text-red-800 dark:text-red-300"}`}>
+          {ipValid
+            ? "Gardez la même adresse pour plusieurs scénarios : leurs alertes seront regroupées dans un seul incident."
+            : "Adresse refusée : seules les plages de documentation 192.0.2.0/24, 198.51.100.0/24 et 203.0.113.0/24 sont acceptées."}
+        </p>
+      </div>
       {scenarios.isPending && <Spinner />}
       {scenarios.isError && <ErrorMessage error={scenarios.error} />}
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {scenarios.data?.map((scenario) => (
-          <ScenarioCard key={scenario.id} scenario={scenario} />
+          <ScenarioCard key={scenario.id} scenario={scenario} attackerIp={ip && ipValid ? ip : undefined} />
         ))}
       </ul>
       <section className="card mt-6 overflow-hidden" aria-labelledby="runs-title">

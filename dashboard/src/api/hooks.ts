@@ -108,7 +108,8 @@ export const useRuns = () => useQuery({ queryKey: keys.runs, queryFn: () => api.
 export function useRunScenario() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, variant }: { id: string; variant: string }) => api.post<ScenarioRun>(`/api/simulator/scenarios/${encodeURIComponent(id)}/run`, { variant }),
+    mutationFn: ({ id, variant, attackerIp }: { id: string; variant: string; attackerIp?: string }) =>
+      api.post<ScenarioRun>(`/api/simulator/scenarios/${encodeURIComponent(id)}/run`, attackerIp ? { variant, attacker_ip: attackerIp } : { variant }),
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: keys.runs });
     },

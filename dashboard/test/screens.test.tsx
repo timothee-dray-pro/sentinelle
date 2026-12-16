@@ -115,6 +115,16 @@ describe("simulator", () => {
     expect(await within(card).findByRole("status")).toHaveTextContent("30 lignes écrites depuis 203.0.113.9");
     const run = calls.find((call) => call.url.pathname.endsWith("/run"));
     expect(JSON.parse(String(run?.init.body))).toEqual({ variant: "web" });
+
+    // A fixed attacker address groups several scenarios into one incident; only RFC 5737 ranges are accepted.
+    await userEvent.type(screen.getByLabelText("Adresse de l'attaquant (facultative)"), "10.0.0.1");
+    expect(screen.getByText(/Adresse refusée/)).toBeInTheDocument();
+    await userEvent.clear(screen.getByLabelText("Adresse de l'attaquant (facultative)"));
+    await userEvent.type(screen.getByLabelText("Adresse de l'attaquant (facultative)"), "203.0.113.66");
+    await userEvent.click(within(card).getByRole("button", { name: "Lancer le scénario Brute force" }));
+    await waitFor(() => expect(calls.filter((call) => call.url.pathname.endsWith("/run"))).toHaveLength(2));
+    const second = calls.filter((call) => call.url.pathname.endsWith("/run"))[1];
+    expect(JSON.parse(String(second?.init.body))).toEqual({ variant: "web", attacker_ip: "203.0.113.66" });
     expect(screen.getByText("Aucun scénario lancé depuis le démarrage du simulateur.")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Générer 30 min de trafic légitime" }));
     expect(await screen.findByText("1200 lignes de trafic légitime écrites.")).toBeInTheDocument();
