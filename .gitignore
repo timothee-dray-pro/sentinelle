@@ -1,0 +1,39 @@
+# Cahier des charges (document de travail, non publié)
+CAHIER_DES_CHARGES_sentinelle.md
+CAHIER_DES_CHARGES*.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Runtime data (journaux surveillés, état de l'agent, vérité terrain des exécutions live)
+runtime/
+*.state.json
+
+# Système / éditeurs
+.DS_Store
+.idea/
+.vscode/
+*.swp
