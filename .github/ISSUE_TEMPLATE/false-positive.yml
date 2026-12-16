@@ -1,0 +1,31 @@
+name: Faux positif de règle
+description: Une règle de détection alerte sur une activité légitime
+labels: ["rule", "false-positive"]
+body:
+  - type: markdown
+    attributes:
+      value: Décrivez le comportement légitime avec des **données synthétiques** (IP RFC 5737, domaines example.com, comptes fictifs).
+  - type: dropdown
+    id: rule
+    attributes:
+      label: Règle
+      options: [brute-force, password-spraying, directory-scan, sql-injection, path-traversal, success-after-failures, internal-request, autre]
+    validations:
+      required: true
+  - type: textarea
+    id: lines
+    attributes:
+      label: Lignes de journal qui déclenchent l'alerte (synthétiques)
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Pourquoi cette activité est légitime
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Ajustement proposé (seuil, fenêtre, condition, cas de test)

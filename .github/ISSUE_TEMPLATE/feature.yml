@@ -1,0 +1,22 @@
+name: Fonctionnalité
+description: Proposer une amélioration ou une nouvelle capacité
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Sentinelle reste un outil d'**analyse passive** de journaux : pas de capture réseau, pas de requête vers une cible.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Besoin
+      description: Quel problème cette fonctionnalité résout-elle, pour qui ?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposition
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées

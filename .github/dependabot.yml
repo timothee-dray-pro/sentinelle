@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directories: ["/agent", "/simulator", "/scripts"]
+    schedule:
+      interval: weekly
+    groups:
+      python-dev:
+        patterns: ["pytest*", "ruff", "mypy", "coverage", "pip-audit", "types-*"]
+  - package-ecosystem: npm
+    directories: ["/server", "/dashboard"]
+    schedule:
+      interval: weekly
+    groups:
+      lint-and-types:
+        patterns: ["eslint*", "@eslint/*", "typescript-eslint", "typescript", "@types/*", "globals"]
+      test:
+        patterns: ["vitest", "@vitest/*", "@testing-library/*", "@playwright/test", "@axe-core/*", "supertest", "jsdom"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directories: ["/server", "/dashboard", "/agent", "/simulator"]
+    schedule:
+      interval: monthly

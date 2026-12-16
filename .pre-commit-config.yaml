@@ -1,0 +1,40 @@
+# pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-json
+      - id: end-of-file-fixer
+        exclude: ^(datasets/|docs/api/)
+      - id: trailing-whitespace
+        exclude: ^datasets/
+      - id: check-added-large-files
+        args: [--maxkb=1500]
+      - id: detect-private-key
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        files: ^(agent|simulator|scripts|datasets)/
+      - id: ruff-format
+        files: ^(agent|simulator|scripts|datasets)/
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: eslint-server
+        name: eslint (server)
+        entry: npm --prefix server run lint --
+        language: system
+        files: ^server/.*\.ts$
+        pass_filenames: false
+      - id: eslint-dashboard
+        name: eslint (dashboard)
+        entry: npm --prefix dashboard run lint --
+        language: system
+        files: ^dashboard/.*\.(ts|tsx)$
+        pass_filenames: false

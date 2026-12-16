@@ -1,0 +1,14 @@
+# gitleaks configuration: default rules, plus an allowlist limited to values that are public by design.
+title = "sentinelle"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Documented local demo values (.env.example, docker-compose.yml) and synthetic test fixtures, never real secrets"
+regexTarget = "line"
+regexes = [
+  '''snt_(demo0001|abcd1234|zzzz9999)_''',
+  '''Demo-(Admin|Analyst|Reader)-Password-2026''',
+  '''(Admin|Analyst|Reader|Bench)-Password-2026!''',
+]

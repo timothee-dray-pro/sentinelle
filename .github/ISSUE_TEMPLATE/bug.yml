@@ -1,0 +1,33 @@
+name: Bogue
+description: Un comportement inattendu de l'agent, du serveur, du tableau de bord ou du simulateur
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! N'incluez **aucune donnée réelle** (journaux de production, adresses IP, identifiants, secrets).
+        Une vulnérabilité de sécurité se signale en privé : voir SECURITY.md.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Composant
+      options: [agent, serveur, tableau de bord, simulateur, docker compose, documentation]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Ce qui se passe
+      description: Étapes pour reproduire, résultat observé, résultat attendu.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Journaux (synthétiques ou anonymisés)
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version ou commit
+      placeholder: v1.0.0
