@@ -1,0 +1,8 @@
+# Lint configuration of docs/api/openapi.yaml (run in CI: `npx @redocly/cli lint docs/api/openapi.yaml`).
+extends:
+  - recommended
+rules:
+  # The documented server is deliberately local (127.0.0.1): the project is not meant to be exposed.
+  no-server-example.com: off
+  # /health, /ready and /metrics have no client error by design.
+  operation-4xx-response: off

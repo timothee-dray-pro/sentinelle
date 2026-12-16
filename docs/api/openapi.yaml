@@ -1,0 +1,1652 @@
+# Généré par `npm run openapi` (server/src/http/openapi.ts). Ne pas modifier à la main.
+openapi: 3.1.0
+info:
+  title: Sentinelle API
+  version: 1.0.0
+  description: API REST de Sentinelle (IDS léger). Le temps réel passe par Socket.IO sur /socket.io (salons feed, config, admin).
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:4000
+    description: Local (127.0.0.1 uniquement)
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: sentinelle.sid
+    agentKey:
+      type: http
+      scheme: bearer
+      description: Clé d'agent snt_<préfixe>_<secret>
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              path:
+                type: string
+              message:
+                type: string
+            required:
+              - path
+              - message
+      required:
+        - error
+    IngestBatch:
+      type: object
+      properties:
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/EventInput"
+          minItems: 1
+          maxItems: 500
+      required:
+        - events
+      additionalProperties: false
+    EventInput:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[A-Za-z0-9._:-]+$
+        timestamp:
+          type: string
+          format: date-time
+        source:
+          type: string
+          enum:
+            - web
+            - auth
+            - app
+        host:
+          type: string
+          minLength: 1
+          maxLength: 255
+        ip:
+          type:
+            - string
+            - "null"
+          maxLength: 45
+          description: Adresse IPv4 ou IPv6
+          example: 203.0.113.7
+        user:
+          type:
+            - string
+            - "null"
+          maxLength: 255
+        action:
+          type: string
+          minLength: 1
+          maxLength: 64
+        status:
+          type: string
+          minLength: 1
+          maxLength: 32
+        path:
+          type:
+            - string
+            - "null"
+          maxLength: 4096
+        raw:
+          type: string
+          maxLength: 8192
+        meta:
+          type: object
+          additionalProperties:
+            anyOf:
+              - type: string
+                maxLength: 2048
+              - type: number
+              - type: boolean
+              - type: "null"
+      required:
+        - timestamp
+        - source
+        - host
+        - action
+        - status
+        - raw
+      additionalProperties: false
+      description: Événement normalisé envoyé par l'agent
+    SessionUser:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        displayName:
+          type: string
+        role:
+          type: string
+          enum:
+            - reader
+            - analyst
+            - admin
+      required:
+        - id
+        - email
+        - displayName
+        - role
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          maxLength: 254
+          format: email
+        password:
+          type: string
+          minLength: 1
+          maxLength: 256
+      required:
+        - email
+        - password
+      additionalProperties: false
+    AlertPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Alert"
+        total:
+          type: number
+        page:
+          type: number
+        limit:
+          type: number
+      required:
+        - items
+        - total
+        - page
+        - limit
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+        ruleId:
+          type: string
+        ruleTitle:
+          type: string
+        severity:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - critical
+        technique:
+          type: string
+        groupBy:
+          type: string
+        groupKey:
+          type: string
+        ip:
+          type:
+            - string
+            - "null"
+        user:
+          type:
+            - string
+            - "null"
+        host:
+          type:
+            - string
+            - "null"
+        eventCount:
+          type: number
+        occurrences:
+          type: number
+        firstSeen:
+          type: string
+          format: date-time
+        lastSeen:
+          type: string
+          format: date-time
+        triggeredAt:
+          type: string
+          format: date-time
+        score:
+          type: number
+        scoreBreakdown:
+          $ref: "#/components/schemas/ScoreBreakdown"
+        incidentId:
+          type: string
+      required:
+        - id
+        - ruleId
+        - ruleTitle
+        - severity
+        - technique
+        - groupBy
+        - groupKey
+        - ip
+        - user
+        - host
+        - eventCount
+        - occurrences
+        - firstSeen
+        - lastSeen
+        - triggeredAt
+        - score
+        - scoreBreakdown
+        - incidentId
+    ScoreBreakdown:
+      type: object
+      properties:
+        severity:
+          type: number
+        occurrences:
+          type: number
+        reputation:
+          type: number
+        total:
+          type: number
+      required:
+        - severity
+        - occurrences
+        - reputation
+        - total
+    StoredEvent:
+      type: object
+      properties:
+        id:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        source:
+          type: string
+          enum:
+            - web
+            - auth
+            - app
+        host:
+          type: string
+        ip:
+          type:
+            - string
+            - "null"
+        user:
+          type:
+            - string
+            - "null"
+        action:
+          type: string
+        status:
+          type: string
+        path:
+          type:
+            - string
+            - "null"
+        raw:
+          type: string
+        meta:
+          type: object
+          additionalProperties: {}
+        receivedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - timestamp
+        - source
+        - host
+        - ip
+        - user
+        - action
+        - status
+        - path
+        - raw
+        - meta
+        - receivedAt
+    Incident:
+      type:
+        - object
+        - "null"
+      properties:
+        id:
+          type: string
+        key:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+          enum:
+            - open
+            - in_progress
+            - false_positive
+            - resolved
+        severity:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - critical
+        score:
+          type: number
+        critical:
+          type: boolean
+        alertIds:
+          type: array
+          items:
+            type: string
+        ruleIds:
+          type: array
+          items:
+            type: string
+        techniques:
+          type: array
+          items:
+            type: string
+        alertCount:
+          type: number
+        firstSeen:
+          type: string
+          format: date-time
+        lastSeen:
+          type: string
+          format: date-time
+      required:
+        - id
+        - key
+        - title
+        - status
+        - severity
+        - score
+        - critical
+        - alertIds
+        - ruleIds
+        - techniques
+        - alertCount
+        - firstSeen
+        - lastSeen
+    IncidentPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Incident"
+        total:
+          type: number
+        page:
+          type: number
+        limit:
+          type: number
+      required:
+        - items
+        - total
+        - page
+        - limit
+    IncidentPatch:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - open
+            - in_progress
+            - false_positive
+            - resolved
+        comment:
+          type: string
+          maxLength: 1000
+      required:
+        - status
+      additionalProperties: false
+    StoredRule:
+      type: object
+      properties:
+        id:
+          type: string
+        definition:
+          type: object
+          additionalProperties: {}
+        sourceYaml:
+          type: string
+        version:
+          type: number
+        updatedAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type:
+            - string
+            - "null"
+      required:
+        - id
+        - definition
+        - sourceYaml
+        - version
+        - updatedAt
+        - updatedBy
+    RuleSource:
+      type: object
+      properties:
+        yaml:
+          type: string
+          minLength: 1
+          maxLength: 20000
+      required:
+        - yaml
+      additionalProperties: false
+    RuleValidation:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              path:
+                type: string
+              message:
+                type: string
+              line:
+                type: number
+            required:
+              - path
+              - message
+      required:
+        - valid
+        - errors
+    Stats:
+      type: object
+      properties:
+        totals:
+          type: object
+          properties:
+            events24h:
+              type: number
+            alerts24h:
+              type: number
+            openIncidents:
+              type: number
+            criticalIncidents:
+              type: number
+          required:
+            - events24h
+            - alerts24h
+            - openIncidents
+            - criticalIncidents
+        bySeverity:
+          type: object
+          properties:
+            low: &a1
+              type: number
+            medium: *a1
+            high: *a1
+            critical: *a1
+        byTechnique:
+          type: array
+          items:
+            type: object
+            properties:
+              technique:
+                type: string
+              count:
+                type: number
+            required:
+              - technique
+              - count
+        byHour:
+          type: array
+          items:
+            type: object
+            properties:
+              hour:
+                type: string
+                format: date-time
+              count:
+                type: number
+            required:
+              - hour
+              - count
+        eventsPerMinute:
+          type: array
+          items:
+            type: object
+            properties:
+              minute:
+                type: string
+                format: date-time
+              count:
+                type: number
+            required:
+              - minute
+              - count
+        incidentsByStatus:
+          type: object
+          properties:
+            open: &a2
+              type: number
+            in_progress: *a2
+            false_positive: *a2
+            resolved: *a2
+      required:
+        - totals
+        - bySeverity
+        - byTechnique
+        - byHour
+        - eventsPerMinute
+        - incidentsByStatus
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        displayName:
+          type: string
+        role:
+          type: string
+          enum:
+            - reader
+            - analyst
+            - admin
+        disabled:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        lastLoginAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+      required:
+        - id
+        - email
+        - displayName
+        - role
+        - disabled
+        - createdAt
+        - lastLoginAt
+    UserCreate:
+      type: object
+      properties:
+        email:
+          type: string
+          maxLength: 254
+          format: email
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 100
+        password:
+          type: string
+          minLength: 12
+          maxLength: 256
+        role:
+          type: string
+          enum:
+            - reader
+            - analyst
+            - admin
+      required:
+        - email
+        - displayName
+        - password
+        - role
+      additionalProperties: false
+    UserPatch:
+      type: object
+      properties:
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 100
+        password:
+          type: string
+          minLength: 12
+          maxLength: 256
+        role:
+          type: string
+          enum:
+            - reader
+            - analyst
+            - admin
+        disabled:
+          type: boolean
+      additionalProperties: false
+    AgentKey:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        prefix:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        lastUsedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+        revokedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+      required:
+        - id
+        - name
+        - prefix
+        - createdAt
+        - lastUsedAt
+        - revokedAt
+    AgentKeyCreated:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        prefix:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        lastUsedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+        revokedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+        key:
+          type: string
+          description: Clé complète, affichée une seule fois
+      required:
+        - id
+        - name
+        - prefix
+        - createdAt
+        - lastUsedAt
+        - revokedAt
+        - key
+    AgentKeyCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+      required:
+        - name
+      additionalProperties: false
+    AuditPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AuditEntry"
+        total:
+          type: number
+        page:
+          type: number
+        limit:
+          type: number
+      required:
+        - items
+        - total
+        - page
+        - limit
+    AuditEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        at:
+          type: string
+          format: date-time
+        actorEmail:
+          type:
+            - string
+            - "null"
+        action:
+          type: string
+        targetType:
+          type: string
+        targetId:
+          type: string
+        details:
+          type: object
+          additionalProperties: {}
+      required:
+        - id
+        - at
+        - actorEmail
+        - action
+        - targetType
+        - targetId
+        - details
+  parameters: {}
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      security: []
+      tags:
+        - Supervision
+      summary: Vivacité du processus
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                required:
+                  - status
+  /ready:
+    get:
+      operationId: getReady
+      security: []
+      tags:
+        - Supervision
+      summary: Disponibilité (PostgreSQL et MongoDB joignables)
+      responses:
+        "200":
+          description: Prêt
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                required:
+                  - status
+        "503":
+          description: Indisponible
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                required:
+                  - status
+  /metrics:
+    get:
+      operationId: getMetrics
+      security: []
+      tags:
+        - Supervision
+      summary: Métriques Prometheus
+      responses:
+        "200":
+          description: Format texte Prometheus
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/events:
+    post:
+      operationId: postEvents
+      security:
+        - agentKey: []
+      tags:
+        - Ingestion
+      summary: Ingestion d'un lot d'événements par l'agent
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IngestBatch"
+      responses:
+        "202":
+          description: Lot accepté
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted:
+                    type: number
+                  duplicates:
+                    type: number
+                required:
+                  - accepted
+                  - duplicates
+        "400":
+          description: Événement invalide
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Clé absente, invalide ou révoquée
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Limite de débit atteinte
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/auth/login:
+    post:
+      operationId: postAuthLogin
+      security: []
+      tags:
+        - Authentification
+      summary: Ouverture de session
+      parameters:
+        - schema:
+            type: string
+            enum:
+              - sentinelle
+          required: true
+          name: x-requested-with
+          in: header
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Login"
+      responses:
+        "200":
+          description: Session ouverte (cookie httpOnly)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: "#/components/schemas/SessionUser"
+                required:
+                  - user
+        "401":
+          description: Identifiants invalides
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Trop de tentatives
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/auth/logout:
+    post:
+      operationId: postAuthLogout
+      security: &a3
+        - session: []
+      tags:
+        - Authentification
+      summary: Fermeture de session
+      parameters:
+        - schema:
+            type: string
+            enum:
+              - sentinelle
+          required: true
+          name: x-requested-with
+          in: header
+      responses:
+        "204":
+          description: Session fermée
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/auth/me:
+    get:
+      operationId: getAuthMe
+      security: *a3
+      tags:
+        - Authentification
+      summary: Utilisateur connecté
+      responses:
+        "200":
+          description: Utilisateur
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: "#/components/schemas/SessionUser"
+                required:
+                  - user
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/auth/check:
+    get:
+      operationId: getAuthCheck
+      security: *a3
+      tags:
+        - Authentification
+      summary: Contrôle de rôle pour le relais nginx
+      parameters:
+        - schema:
+            type: string
+            enum:
+              - reader
+              - analyst
+              - admin
+          required: false
+          name: role
+          in: query
+      responses:
+        "204":
+          description: Autorisé
+        "401":
+          description: Non authentifié
+        "403":
+          description: Rôle insuffisant
+  /api/alerts:
+    get:
+      operationId: getAlerts
+      security: *a3
+      tags:
+        - Alertes
+      summary: Liste paginée et filtrable des alertes
+      parameters:
+        - schema:
+            type: string
+            description: Sévérités séparées par des virgules
+          required: false
+          description: Sévérités séparées par des virgules
+          name: severity
+          in: query
+        - schema:
+            type: string
+            maxLength: 64
+          required: false
+          name: rule
+          in: query
+        - schema:
+            type: string
+            maxLength: 45
+            description: Adresse IPv4 ou IPv6
+            example: 203.0.113.7
+          required: false
+          description: Adresse IPv4 ou IPv6
+          name: ip
+          in: query
+        - schema:
+            type: string
+            maxLength: 64
+          required: false
+          name: incident
+          in: query
+        - schema:
+            type: string
+            format: date-time
+          required: false
+          name: from
+          in: query
+        - schema:
+            type: string
+            format: date-time
+          required: false
+          name: to
+          in: query
+        - schema:
+            type: integer
+            minimum: 1
+            maximum: 10000
+            default: 1
+          required: false
+          name: page
+          in: query
+        - schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+          required: false
+          name: limit
+          in: query
+      responses:
+        "200":
+          description: Page d'alertes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlertPage"
+        "400":
+          description: Filtre invalide
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/alerts/{id}:
+    get:
+      operationId: getAlertsById
+      security: *a3
+      tags:
+        - Alertes
+      summary: Détail d'une alerte avec ses événements sources
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: Alerte
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  alert:
+                    $ref: "#/components/schemas/Alert"
+                  events:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/StoredEvent"
+                  incident:
+                    $ref: "#/components/schemas/Incident"
+                  rule:
+                    type:
+                      - object
+                      - "null"
+                    additionalProperties: {}
+                required:
+                  - alert
+                  - events
+                  - incident
+                  - rule
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/incidents:
+    get:
+      operationId: getIncidents
+      security: *a3
+      tags:
+        - Incidents
+      summary: Liste des incidents
+      parameters:
+        - schema:
+            type: string
+          required: false
+          name: status
+          in: query
+        - schema:
+            type: string
+          required: false
+          name: severity
+          in: query
+        - schema:
+            type: string
+            maxLength: 45
+            description: Adresse IPv4 ou IPv6
+            example: 203.0.113.7
+          required: false
+          description: Adresse IPv4 ou IPv6
+          name: ip
+          in: query
+        - schema:
+            type: integer
+            minimum: 1
+            maximum: 10000
+            default: 1
+          required: false
+          name: page
+          in: query
+        - schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+          required: false
+          name: limit
+          in: query
+      responses:
+        "200":
+          description: Page d'incidents
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IncidentPage"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/incidents/{id}:
+    get:
+      operationId: getIncidentsById
+      security: *a3
+      tags:
+        - Incidents
+      summary: Incident et alertes regroupées
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: Incident
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  incident:
+                    $ref: "#/components/schemas/Incident"
+                  alerts:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Alert"
+                required:
+                  - incident
+                  - alerts
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      operationId: patchIncidentsById
+      security: *a3
+      tags:
+        - Incidents
+      summary: Changement de statut (analyste ou admin, tracé dans l'audit)
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: id
+          in: path
+        - schema:
+            type: string
+            enum:
+              - sentinelle
+          required: true
+          name: x-requested-with
+          in: header
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IncidentPatch"
+      responses:
+        "200":
+          description: Incident mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Incident"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Rôle insuffisant
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/rules:
+    get:
+      operationId: getRules
+      security: *a3
+      tags:
+        - Règles
+      summary: Règles actives (analyste ou admin)
+      responses:
+        "200":
+          description: Règles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StoredRule"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/rules/{id}:
+    get:
+      operationId: getRulesById
+      security: *a3
+      tags:
+        - Règles
+      summary: Une règle
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: Règle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoredRule"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      operationId: putRulesById
+      security: *a3
+      tags:
+        - Règles
+      summary: Modification d'une règle (admin, validée par schéma, tracée)
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: id
+          in: path
+        - schema:
+            type: string
+            enum:
+              - sentinelle
+          required: true
+          name: x-requested-with
+          in: header
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RuleSource"
+      responses:
+        "200":
+          description: Règle mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoredRule"
+        "400":
+          description: YAML ou schéma invalide
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Rôle insuffisant
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/rules/validate:
+    post:
+      operationId: postRulesValidate
+      security: *a3
+      tags:
+        - Règles
+      summary: Validation d'une règle YAML (éditeur en temps réel)
+      parameters:
+        - schema:
+            type: string
+            enum:
+              - sentinelle
+          required: true
+          name: x-requested-with
+          in: header
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RuleSource"
+      responses:
+        "200":
+          description: Résultat de validation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RuleValidation"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/stats:
+    get:
+      operationId: getStats
+      security: *a3
+      tags:
+        - Statistiques
+      summary: Compteurs par sévérité, technique, heure et minute
+      responses:
+        "200":
+          description: Statistiques
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/admin/users:
+    get:
+      operationId: getAdminUsers
+      security: *a3
+      tags:
+        - Administration
+      summary: Utilisateurs
+      responses:
+        "200":
+          description: Utilisateurs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Admin requis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      operationId: postAdminUsers
+      security: *a3
+      tags:
+        - Administration
+      summary: Création d'un utilisateur
+      parameters:
+        - schema:
+            type: string
+            enum:
+              - sentinelle
+          required: true
+          name: x-requested-with
+          in: header
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserCreate"
+      responses:
+        "201":
+          description: Créé
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: E-mail déjà utilisé
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/admin/users/{id}:
+    patch:
+      operationId: patchAdminUsersById
+      security: *a3
+      tags:
+        - Administration
+      summary: Rôle, désactivation ou mot de passe
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: id
+          in: path
+        - schema:
+            type: string
+            enum:
+              - sentinelle
+          required: true
+          name: x-requested-with
+          in: header
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserPatch"
+      responses:
+        "200":
+          description: Mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/admin/agent-keys:
+    get:
+      operationId: getAdminAgentKeys
+      security: *a3
+      tags:
+        - Administration
+      summary: Clés d'agent (sans secret)
+      responses:
+        "200":
+          description: Clés
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AgentKey"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      operationId: postAdminAgentKeys
+      security: *a3
+      tags:
+        - Administration
+      summary: Création d'une clé d'agent (secret affiché une seule fois, stocké haché)
+      parameters:
+        - schema:
+            type: string
+            enum:
+              - sentinelle
+          required: true
+          name: x-requested-with
+          in: header
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentKeyCreate"
+      responses:
+        "201":
+          description: Clé créée
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentKeyCreated"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/admin/agent-keys/{id}:
+    delete:
+      operationId: deleteAdminAgentKeysById
+      security: *a3
+      tags:
+        - Administration
+      summary: Révocation d'une clé d'agent
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: id
+          in: path
+        - schema:
+            type: string
+            enum:
+              - sentinelle
+          required: true
+          name: x-requested-with
+          in: header
+      responses:
+        "204":
+          description: Révoquée
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Introuvable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/admin/audit:
+    get:
+      operationId: getAdminAudit
+      security: *a3
+      tags:
+        - Administration
+      summary: Journal d'audit
+      parameters:
+        - schema:
+            type: integer
+            minimum: 1
+            maximum: 10000
+            default: 1
+          required: false
+          name: page
+          in: query
+        - schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+          required: false
+          name: limit
+          in: query
+      responses:
+        "200":
+          description: Entrées d'audit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditPage"
+        "401":
+          description: Non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+webhooks: {}
