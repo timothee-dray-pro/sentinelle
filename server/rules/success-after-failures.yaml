@@ -1,0 +1,23 @@
+id: success-after-failures
+title: Connexion réussie après échecs multiples
+description: >
+  Au moins 5 échecs d'authentification puis une connexion réussie depuis la même IP en 5 minutes :
+  signe probable d'un mot de passe deviné, donc d'un compte valide compromis.
+severity: critical
+technique: T1078
+condition:
+  type: sequence
+  where:
+    all:
+      - { field: action, op: in, value: [login, invalid_user] }
+      - { field: status, op: equals, value: failure }
+  then:
+    all:
+      - { field: action, op: equals, value: login }
+      - { field: status, op: equals, value: success }
+threshold: 5
+window: 300
+group_by: ip
+cooldown: 600
+references:
+  - https://attack.mitre.org/techniques/T1078/

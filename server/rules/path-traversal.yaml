@@ -1,0 +1,21 @@
+id: path-traversal
+title: Tentative de traversée de chemin
+description: >
+  Séquences de remontée de répertoire dans le chemin : ../ et ..\ en clair, encodées (%2e%2e, %2f, %5c)
+  ou doublement encodées (%252e).
+severity: high
+technique: T1083
+condition:
+  type: match
+  where:
+    all:
+      - { field: source, op: equals, value: web }
+    any:
+      - { field: path, op: regex, transform: [urldecode], value: "\\.\\.[/\\\\]" }
+      - { field: path, op: regex, transform: [lower], value: "%2e%2e|%252e|\\.\\.%2f|\\.\\.%5c" }
+threshold: 1
+window: 60
+group_by: ip
+cooldown: 300
+references:
+  - https://attack.mitre.org/techniques/T1083/

@@ -1,0 +1,61 @@
+{
+  "name": "sentinelle-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serveur Sentinelle : ingestion, moteur de règles, corrélation, API REST et temps réel",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "migrate": "tsx src/db/migrate.ts",
+    "seed": "tsx src/db/seed.ts",
+    "replay": "tsx src/cli/replay.ts",
+    "openapi": "tsx src/cli/openapi.ts",
+    "bench": "tsx src/cli/bench.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:rules": "vitest run test/rules",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@asteasolutions/zod-to-openapi": "9.3.0",
+    "@node-rs/argon2": "2.2.2",
+    "connect-pg-simple": "10.0.0",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "express-session": "1.19.0",
+    "helmet": "9.0.0",
+    "mongoose": "9.13.6",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "pino-http": "11.0.0",
+    "prom-client": "15.1.3",
+    "socket.io": "4.8.4",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/connect-pg-simple": "7.0.3",
+    "@types/express": "5.0.6",
+    "@types/express-session": "1.19.0",
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "@types/supertest": "7.2.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "socket.io-client": "4.8.4",
+    "supertest": "7.3.2",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

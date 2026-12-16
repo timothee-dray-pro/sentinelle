@@ -1,0 +1,24 @@
+id: internal-request
+title: Requête sortante vers une ressource interne
+description: >
+  Le service applicatif émet une requête vers une adresse privée, de bouclage ou lien-local
+  (métadonnées cloud 169.254.169.254) à la demande d'un client : SSRF utilisée comme proxy
+  vers le réseau interne, souvent pour exfiltrer des données.
+severity: critical
+technique: T1090
+condition:
+  type: match
+  where:
+    all:
+      - { field: source, op: equals, value: app }
+      - { field: action, op: equals, value: outbound_request }
+      - field: meta.dest_ip
+        op: cidr
+        value: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 127.0.0.0/8, "::1/128", "fc00::/7", "fe80::/10"]
+threshold: 1
+window: 60
+group_by: ip
+cooldown: 300
+references:
+  - https://attack.mitre.org/techniques/T1090/
+  - https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/

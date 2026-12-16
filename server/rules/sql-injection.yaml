@@ -1,0 +1,24 @@
+id: sql-injection
+title: Injection SQL dans les paramètres
+description: >
+  Motifs d'injection SQL dans l'URL décodée : tautologie après une apostrophe (' OR 1=1),
+  commentaire après une apostrophe ('--), UNION SELECT, fonctions de temporisation (sleep, benchmark)
+  et requêtes empilées. Une apostrophe seule (« l'or blanc », « O'Neill ») ne suffit pas.
+severity: high
+technique: T1190
+condition:
+  type: match
+  where:
+    all:
+      - { field: source, op: equals, value: web }
+      - field: path
+        op: regex
+        transform: [urldecode]
+        value: "(?i)('|\")\\s*(or|and)\\s+[\\w'\"]+\\s*(=|<|>|like\\b)|('|\")\\s*(--|#|/\\*)|union(\\s|/\\*.*?\\*/)+(all\\s+)?select\\b|\\b(sleep|benchmark|pg_sleep)\\s*\\(|;\\s*(drop|delete|insert|update|truncate)\\s"
+threshold: 1
+window: 60
+group_by: ip
+cooldown: 300
+references:
+  - https://attack.mitre.org/techniques/T1190/
+  - https://owasp.org/Top10/A03_2021-Injection/

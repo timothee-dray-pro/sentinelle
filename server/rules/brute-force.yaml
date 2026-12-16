@@ -1,0 +1,19 @@
+id: brute-force
+title: Brute force SSH / web
+description: >
+  Rafale d'échecs d'authentification depuis une même IP (sshd, formulaire de connexion web).
+  Un utilisateur qui se trompe trois fois reste largement sous le seuil.
+severity: high
+technique: T1110
+condition:
+  type: threshold
+  where:
+    all:
+      - { field: action, op: in, value: [login, invalid_user] }
+      - { field: status, op: equals, value: failure }
+threshold: 10
+window: 60
+group_by: ip
+cooldown: 300
+references:
+  - https://attack.mitre.org/techniques/T1110/

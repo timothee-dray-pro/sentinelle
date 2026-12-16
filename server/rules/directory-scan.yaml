@@ -1,0 +1,19 @@
+id: directory-scan
+title: Scan de répertoires
+description: >
+  Au moins 20 chemins distincts en 404 depuis une même IP en une minute (gobuster, ffuf, dirb...).
+severity: medium
+technique: T1595.003
+condition:
+  type: distinct
+  field: path
+  where:
+    all:
+      - { field: source, op: equals, value: web }
+      - { field: status, op: equals, value: "404" }
+threshold: 20
+window: 60
+group_by: ip
+cooldown: 300
+references:
+  - https://attack.mitre.org/techniques/T1595/003/
