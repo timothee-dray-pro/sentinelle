@@ -1,0 +1,4 @@
+{"ts": "2026-12-16T10:00:00Z", "level": "info", "host": "app-01", "event": "login", "user": "carol", "ip": "192.0.2.30", "outcome": "success", "path": "/api/login"}
+{"ts": "2026-12-16T10:00:01.500Z", "level": "warn", "event": "login", "user": "dave", "ip": "203.0.113.9", "outcome": "failure", "path": "/api/login", "reason": "bad_password"}
+{"ts": "2026-12-16T10:00:02Z", "level": "info", "event": "outbound_request", "user": "erin", "ip": "203.0.113.9", "url": "http://169.254.169.254/latest/meta-data/", "dest_ip": "169.254.169.254", "bytes": 1432, "tags": ["preview"]}
+not json

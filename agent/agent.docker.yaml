@@ -1,0 +1,19 @@
+server_url: http://server:4000
+api_key_env: SENTINELLE_AGENT_KEY
+state_file: /var/lib/sentinelle/agent-state.json
+heartbeat_file: /var/lib/sentinelle/agent-heartbeat
+batch_size: 200
+flush_interval: 0.5
+poll_interval: 0.25
+queue_max: 5000
+start_at: beginning
+sources:
+  - path: /var/log/sentinelle/access.log
+    type: web
+    host: web-01
+  - path: /var/log/sentinelle/auth.log
+    type: auth
+    host: web-01
+  - path: /var/log/sentinelle/app.log
+    type: app
+    host: app-01

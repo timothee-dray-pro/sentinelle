@@ -1,0 +1,29 @@
+# Configuration de l'agent Sentinelle.
+# La clé d'agent n'est JAMAIS écrite ici : elle est lue dans la variable d'environnement `api_key_env`.
+server_url: http://localhost:4000
+api_key_env: SENTINELLE_AGENT_KEY
+state_file: runtime/agent-state.json
+heartbeat_file: runtime/agent-heartbeat
+batch_size: 200        # événements par requête (max 500)
+flush_interval: 1.0    # secondes avant d'envoyer un lot incomplet
+poll_interval: 0.5     # secondes entre deux lectures des fichiers
+queue_max: 5000        # file locale bornée ; au-delà, la lecture est suspendue
+start_at: beginning    # beginning | end (pour un fichier sans position enregistrée)
+retry:
+  base_delay: 0.5
+  factor: 2
+  max_delay: 30
+sources:
+  - path: runtime/logs/access.log
+    type: web
+    host: web-01
+  - path: runtime/logs/auth.log
+    type: auth
+    host: web-01
+  - path: runtime/logs/app.log
+    type: app
+    host: app-01
+  # Intégration optionnelle avec owasp-lab (lecture seule de ses journaux, ADR 0014) :
+  # - path: ../owasp-lab/logs/access.log
+  #   type: web
+  #   host: owasp-lab

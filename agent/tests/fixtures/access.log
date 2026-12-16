@@ -1,0 +1,5 @@
+192.0.2.10 - - [16/Dec/2026:10:00:00 +0000] "GET /index.html HTTP/1.1" 200 5120 "-" "Mozilla/5.0 (X11; Linux x86_64)"
+192.0.2.11 - alice [16/Dec/2026:10:00:01 +0000] "POST /api/login HTTP/1.1" 401 64 "https://shop.example.com/login" "Mozilla/5.0"
+203.0.113.50 - - [16/Dec/2026:10:00:02 +0000] "GET /search?q=%27%20OR%201%3D1-- HTTP/1.1" 500 0 "-" "sqlmap/1.8"
+203.0.113.51 - - [16/Dec/2026:10:00:03 +0000] "GET /../../etc/passwd HTTP/1.1" 400 - "-" "curl/8.5.0"
+this is not a log line

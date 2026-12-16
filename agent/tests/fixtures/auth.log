@@ -1,0 +1,7 @@
+2026-12-16T10:00:00.123456+00:00 web-01 sshd[1201]: Failed password for root from 203.0.113.7 port 52311 ssh2
+2026-12-16T10:00:01+00:00 web-01 sshd[1201]: Failed password for invalid user admin from 203.0.113.7 port 52312 ssh2
+2026-12-16T10:00:02+00:00 web-01 sshd[1202]: Accepted publickey for alice from 192.0.2.20 port 40022 ssh2: ED25519 SHA256:abc
+2026-12-16T10:00:03+00:00 web-01 sshd[1203]: Invalid user test from 203.0.113.7 port 52313
+2026-12-16T10:00:04+00:00 web-01 sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-16T10:00:05+00:00 web-01 sshd[1202]: pam_unix(sshd:session): session opened for user alice(uid=1000) by (uid=0)
+Dec 16 10:00:06 web-02 sshd[88]: Failed password for bob from 198.51.100.4 port 1022 ssh2

@@ -1,0 +1,35 @@
+[project]
+name = "sentinelle-agent"
+version = "1.0.0"
+description = "Agent d'ingestion de journaux de Sentinelle (lecture passive, normalisation, envoi par lots)"
+requires-python = ">=3.12"
+license = "MIT"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PL"]
+ignore = ["PLR2004", "PLR0913", "PLR0911", "PLR0912", "PLR0915"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S108", "S311", "PLC0415"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+packages = ["sentinelle_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["sentinelle_agent"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true
+skip_covered = true
