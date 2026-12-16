@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic tokens: every pair below keeps a contrast ratio >= 4.5:1 (WCAG AA) in both themes. */
+:root {
+  --surface: #f4f6f8;
+  --panel: #ffffff;
+  --panel-2: #eef1f4;
+  --ink: #111827;
+  --muted: #4b5563;
+  --line: #d1d5db;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --focus: #2563eb;
+}
+.dark {
+  --surface: #0b1120;
+  --panel: #111a2e;
+  --panel-2: #18233b;
+  --ink: #e5e7eb;
+  --muted: #a3acb9;
+  --line: #2a3650;
+  --accent: #2dd4bf;
+  --accent-ink: #042f2e;
+  --focus: #93c5fd;
+}
+
+@theme {
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-focus: var(--focus);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility card {
+  @apply rounded-xl border border-line bg-panel shadow-sm;
+}
+@utility btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-accent-ink hover:brightness-110;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-panel text-ink hover:bg-panel-2;
+}
+@utility btn-danger {
+  @apply btn bg-red-700 text-white hover:bg-red-800;
+}
+@utility field {
+  @apply min-h-10 w-full rounded-lg border border-line bg-panel px-3 text-sm text-ink placeholder:text-muted;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-ink;
+}
+@utility table-head {
+  @apply px-3 py-2 text-left text-xs font-semibold tracking-wide text-muted uppercase;
+}
+@utility table-cell {
+  @apply px-3 py-2 align-top text-sm;
+}
+
+@keyframes flash-in {
+  from {
+    background-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.flash-in {
+  animation: flash-in 2.5s ease-out;
+}
