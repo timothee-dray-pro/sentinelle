@@ -138,9 +138,9 @@ Seuls les fichiers explicitement listés dans la configuration de l'agent sont l
 ## Limites connues
 
 - Sentinelle **ne remplace pas un SIEM ni un IDS professionnel** : sept règles, pas d'analyse comportementale, pas de renseignement sur les menaces, pas de haute disponibilité.
-- Les attaques **lentes** passent sous les seuils : la variante « lente » du brute force (une tentative toutes les 8 s) et celle du scan de répertoires ne sont pas détectées, choix assumé pour limiter les fausses alertes ([détails](docs/evaluation.md)).
+- Les attaques **lentes** passent sous les seuils : la variante lente du brute force (un essai toutes les 20 à 40 s) et celle du scan de répertoires (une requête toutes les 4 à 8 s) ne sont pas détectées, choix assumé pour limiter les fausses alertes ([détails](docs/evaluation.md)).
 - Le password spraying est approché par le nombre de comptes distincts (ADR 0011) ; des utilisateurs légitimes derrière un même NAT peuvent s'en approcher.
-- Le moteur tourne dans un seul processus ; l'état des fenêtres et de la réputation est en mémoire (reconstruit partiellement au démarrage).
+- Le moteur tourne dans un seul processus ; les fenêtres de détection et la réputation des IP sont en mémoire et repartent de zéro au redémarrage (seuls les incidents récents encore ouverts sont rechargés).
 - Évaluation sur des données **synthétiques** : les taux mesurés ne présagent pas des taux sur un trafic réel.
 - Les valeurs de [`.env.example`](.env.example) sont des valeurs de démonstration ; une mise en production (TLS, secrets gérés, sauvegardes) est hors du périmètre.
 
