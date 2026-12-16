@@ -50,7 +50,9 @@ const clauseSchema = z
   .strict()
   .superRefine((clause, ctx) => {
     const { op, value } = clause;
-    const issue = (message: string) => ctx.addIssue({ code: "custom", path: ["value"], message });
+    const issue = (message: string) => {
+      ctx.addIssue({ code: "custom", path: ["value"], message });
+    };
     if (op === "exists") {
       if (value !== undefined && typeof value !== "boolean") issue("`exists` attend true ou false");
       return;
@@ -61,7 +63,10 @@ const clauseSchema = z
     }
     if ((op === "in" || op === "not_in") && !Array.isArray(value)) issue(`\`${op}\` attend une liste`);
     if (op === "regex") {
-      if (typeof value !== "string") return issue("`regex` attend une chaîne");
+      if (typeof value !== "string") {
+        issue("`regex` attend une chaîne");
+        return;
+      }
       try {
         compileRegex(value);
       } catch (error) {
@@ -119,7 +124,7 @@ export type RuleParseResult = { ok: true; rule: Rule } | { ok: false; errors: Ru
 /** Parse and validate a YAML rule; errors carry the YAML line when it can be located. */
 export function parseRuleYaml(source: string): RuleParseResult {
   const lineCounter = new LineCounter();
-  const doc = parseDocument(source, { lineCounter, prettyErrors: false, uniqueKeys: true });
+  const doc = parseDocument(source, { lineCounter, prettyErrors: true, uniqueKeys: true });
   if (doc.errors.length > 0) {
     return {
       ok: false,

@@ -67,7 +67,9 @@ export class DetectionPipeline {
     const cooldown = this.cooldowns.get(cooldownKey);
     const ip = rule.group_by === "ip" ? groupKey : trigger.ip;
 
-    if (cooldown && at < cooldown.until) {
+    const cooldownIncident = cooldown ? this.incidentsById.get(cooldown.alert.incidentId) : undefined;
+    const incidentStillOpen = !cooldownIncident || !closedStatuses.has(cooldownIncident.status);
+    if (cooldown && at < cooldown.until && incidentStillOpen) {
       // Same rule, same key, still in cooldown: enrich the published alert instead of publishing a new one.
       const alert = cooldown.alert;
       alert.occurrences += 1;
@@ -77,10 +79,9 @@ export class DetectionPipeline {
       alert.score = alert.scoreBreakdown.total;
       alert.updatedAt = this.now();
       pushUnique(result.alertsUpdated, alert);
-      const incident = this.incidentsById.get(alert.incidentId);
-      if (incident && !closedStatuses.has(incident.status)) {
-        this.refreshIncident(incident, alert);
-        if (!result.incidentsCreated.includes(incident)) pushUnique(result.incidentsUpdated, incident);
+      if (cooldownIncident) {
+        this.refreshIncident(cooldownIncident, alert);
+        if (!result.incidentsCreated.includes(cooldownIncident)) pushUnique(result.incidentsUpdated, cooldownIncident);
       }
       return;
     }

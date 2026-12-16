@@ -1,4 +1,12 @@
+import { isIP } from "node:net";
 import { z } from "zod";
+
+/** IPv4 or IPv6 address (a refined string, documented as a single OpenAPI type). */
+export const ipAddressSchema = z
+  .string()
+  .max(45)
+  .refine((value) => isIP(value) !== 0, "adresse IP invalide")
+  .meta({ description: "Adresse IPv4 ou IPv6", example: "203.0.113.7" });
 
 export const eventSources = ["web", "auth", "app"] as const;
 export type EventSource = (typeof eventSources)[number];
@@ -18,7 +26,7 @@ export const eventInputSchema = z
     timestamp: z.iso.datetime({ offset: true }),
     source: z.enum(eventSources),
     host: z.string().min(1).max(255),
-    ip: z.union([z.ipv4(), z.ipv6()]).nullish(),
+    ip: ipAddressSchema.nullish(),
     user: z.string().max(255).nullish(),
     action: z.string().min(1).max(64),
     status: z.string().min(1).max(32),

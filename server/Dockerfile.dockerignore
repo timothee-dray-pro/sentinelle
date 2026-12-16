@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/coverage
+**/.venv
+**/__pycache__
+.git
+dashboard
+agent
+simulator
+datasets
+docs
+CAHIER_DES_CHARGES*.md
+**/.env
+**/.env.*
