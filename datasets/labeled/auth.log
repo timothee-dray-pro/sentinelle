@@ -1,0 +1,396 @@
+2026-12-01T08:01:00.000000+00:00 web-01 CRON[6993]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T08:06:01.961750+00:00 web-01 sshd[34179]: Failed password for backup from 203.0.113.135 port 55961 ssh2
+2026-12-01T08:06:04.219117+00:00 web-01 sshd[34180]: Failed password for backup from 203.0.113.135 port 47491 ssh2
+2026-12-01T08:06:05.650514+00:00 web-01 sshd[32243]: Failed password for invalid user oracle from 203.0.113.66 port 50072 ssh2
+2026-12-01T08:06:07.986532+00:00 web-01 sshd[32243]: Failed password for invalid user git from 203.0.113.66 port 35378 ssh2
+2026-12-01T08:06:09.481775+00:00 web-01 sshd[32243]: Failed password for invalid user oracle from 203.0.113.66 port 38769 ssh2
+2026-12-01T08:06:09.625268+00:00 web-01 sshd[34181]: Failed password for backup from 203.0.113.135 port 49991 ssh2
+2026-12-01T08:06:10.902590+00:00 web-01 sshd[32248]: Failed password for invalid user git from 203.0.113.66 port 59837 ssh2
+2026-12-01T08:06:13.017150+00:00 web-01 sshd[32248]: Failed password for invalid user oracle from 203.0.113.66 port 50108 ssh2
+2026-12-01T08:06:13.843666+00:00 web-01 sshd[32248]: Failed password for invalid user git from 203.0.113.66 port 51606 ssh2
+2026-12-01T08:06:15.584596+00:00 web-01 sshd[34182]: Failed password for backup from 203.0.113.135 port 46935 ssh2
+2026-12-01T08:06:16.435065+00:00 web-01 sshd[32270]: Failed password for invalid user oracle from 203.0.113.66 port 39074 ssh2
+2026-12-01T08:06:17.508830+00:00 web-01 sshd[32270]: Failed password for invalid user git from 203.0.113.66 port 38980 ssh2
+2026-12-01T08:06:18.793183+00:00 web-01 sshd[32270]: Failed password for invalid user oracle from 203.0.113.66 port 51954 ssh2
+2026-12-01T08:06:20.018071+00:00 web-01 sshd[34183]: Failed password for backup from 203.0.113.135 port 56486 ssh2
+2026-12-01T08:06:20.380507+00:00 web-01 sshd[32271]: Failed password for invalid user oracle from 203.0.113.66 port 37126 ssh2
+2026-12-01T08:06:22.440882+00:00 web-01 sshd[32271]: Failed password for invalid user git from 203.0.113.66 port 48242 ssh2
+2026-12-01T08:06:25.192997+00:00 web-01 sshd[32271]: Failed password for invalid user oracle from 203.0.113.66 port 42665 ssh2
+2026-12-01T08:06:25.614353+00:00 web-01 sshd[34184]: Failed password for backup from 203.0.113.135 port 49977 ssh2
+2026-12-01T08:06:26.544757+00:00 web-01 sshd[32291]: Failed password for invalid user oracle from 203.0.113.66 port 41836 ssh2
+2026-12-01T08:06:28.753140+00:00 web-01 sshd[32291]: Failed password for invalid user git from 203.0.113.66 port 42415 ssh2
+2026-12-01T08:06:30.494530+00:00 web-01 sshd[34185]: Failed password for backup from 203.0.113.135 port 56244 ssh2
+2026-12-01T08:06:31.238246+00:00 web-01 sshd[32291]: Failed password for invalid user oracle from 203.0.113.66 port 54527 ssh2
+2026-12-01T08:06:33.735120+00:00 web-01 sshd[32325]: Failed password for invalid user oracle from 203.0.113.66 port 51296 ssh2
+2026-12-01T08:06:34.957110+00:00 web-01 sshd[32325]: Failed password for invalid user git from 203.0.113.66 port 35953 ssh2
+2026-12-01T08:06:35.795231+00:00 web-01 sshd[34186]: Failed password for backup from 203.0.113.135 port 40922 ssh2
+2026-12-01T08:06:37.635760+00:00 web-01 sshd[32325]: Failed password for invalid user git from 203.0.113.66 port 47426 ssh2
+2026-12-01T08:06:38.726577+00:00 web-01 sshd[32329]: Failed password for invalid user oracle from 203.0.113.66 port 41264 ssh2
+2026-12-01T08:06:40.790909+00:00 web-01 sshd[32329]: Failed password for invalid user git from 203.0.113.66 port 44010 ssh2
+2026-12-01T08:06:40.955108+00:00 web-01 sshd[34187]: Accepted password for backup from 203.0.113.135 port 38172 ssh2
+2026-12-01T08:06:41.065945+00:00 web-01 sshd[34187]: pam_unix(sshd:session): session opened for user backup(uid=1001) by (uid=0)
+2026-12-01T08:06:43.313077+00:00 web-01 sshd[32329]: Failed password for invalid user git from 203.0.113.66 port 40310 ssh2
+2026-12-01T08:06:44.768265+00:00 web-01 sshd[32332]: Failed password for invalid user oracle from 203.0.113.66 port 53507 ssh2
+2026-12-01T08:06:46.629926+00:00 web-01 sshd[32332]: Failed password for invalid user git from 203.0.113.66 port 41260 ssh2
+2026-12-01T08:06:48.552537+00:00 web-01 sshd[32332]: Failed password for invalid user oracle from 203.0.113.66 port 48452 ssh2
+2026-12-01T08:06:49.487440+00:00 web-01 sshd[32339]: Failed password for invalid user git from 203.0.113.66 port 50967 ssh2
+2026-12-01T08:06:50.772192+00:00 web-01 sshd[32339]: Failed password for invalid user git from 203.0.113.66 port 58362 ssh2
+2026-12-01T08:06:51.714705+00:00 web-01 sshd[32339]: Failed password for invalid user oracle from 203.0.113.66 port 41269 ssh2
+2026-12-01T08:06:52.947507+00:00 web-01 sshd[32360]: Failed password for invalid user git from 203.0.113.66 port 44043 ssh2
+2026-12-01T08:06:55.617842+00:00 web-01 sshd[32360]: Failed password for invalid user git from 203.0.113.66 port 36380 ssh2
+2026-12-01T08:06:57.515415+00:00 web-01 sshd[32360]: Failed password for invalid user git from 203.0.113.66 port 38058 ssh2
+2026-12-01T08:06:58.765709+00:00 web-01 sshd[32399]: Failed password for invalid user git from 203.0.113.66 port 59601 ssh2
+2026-12-01T08:07:00.088148+00:00 web-01 sshd[32399]: Failed password for invalid user oracle from 203.0.113.66 port 38976 ssh2
+2026-12-01T08:07:02.172116+00:00 web-01 sshd[32399]: Failed password for invalid user oracle from 203.0.113.66 port 56102 ssh2
+2026-12-01T08:07:04.901179+00:00 web-01 sshd[32412]: Failed password for invalid user oracle from 203.0.113.66 port 55738 ssh2
+2026-12-01T08:07:07.542370+00:00 web-01 sshd[32412]: Failed password for invalid user oracle from 203.0.113.66 port 56957 ssh2
+2026-12-01T08:07:07.815456+00:00 web-01 sudo:    backup : TTY=pts/0 ; PWD=/home/backup ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+2026-12-01T08:07:08.793962+00:00 web-01 sshd[32412]: Failed password for invalid user git from 203.0.113.66 port 46777 ssh2
+2026-12-01T08:07:09.693459+00:00 web-01 sshd[32416]: Failed password for invalid user git from 203.0.113.66 port 36445 ssh2
+2026-12-01T08:07:11.625205+00:00 web-01 sshd[32416]: Failed password for invalid user oracle from 203.0.113.66 port 41858 ssh2
+2026-12-01T08:09:47.522369+00:00 web-01 sshd[45261]: Failed password for jenkins from 203.0.113.244 port 54177 ssh2
+2026-12-01T08:09:49.575907+00:00 web-01 sshd[45262]: Failed password for jenkins from 203.0.113.244 port 45188 ssh2
+2026-12-01T08:09:51.815731+00:00 web-01 sshd[45263]: Failed password for jenkins from 203.0.113.244 port 54171 ssh2
+2026-12-01T08:09:57.749074+00:00 web-01 sshd[45264]: Failed password for jenkins from 203.0.113.244 port 53181 ssh2
+2026-12-01T08:10:01.813534+00:00 web-01 sshd[45265]: Failed password for jenkins from 203.0.113.244 port 39573 ssh2
+2026-12-01T08:10:05.537572+00:00 web-01 sshd[45266]: Failed password for jenkins from 203.0.113.244 port 48762 ssh2
+2026-12-01T08:10:09.020596+00:00 web-01 sshd[45267]: Failed password for jenkins from 203.0.113.244 port 59946 ssh2
+2026-12-01T08:10:12.510721+00:00 web-01 sshd[45268]: Accepted password for jenkins from 203.0.113.244 port 41357 ssh2
+2026-12-01T08:10:12.637211+00:00 web-01 sshd[45268]: pam_unix(sshd:session): session opened for user jenkins(uid=1001) by (uid=0)
+2026-12-01T08:10:38.578621+00:00 web-01 sshd[53027]: Failed password for deploy from 203.0.113.36 port 49225 ssh2
+2026-12-01T08:10:43.593990+00:00 web-01 sshd[53028]: Failed password for deploy from 203.0.113.36 port 43023 ssh2
+2026-12-01T08:10:46.696586+00:00 web-01 sshd[53029]: Failed password for deploy from 203.0.113.36 port 44194 ssh2
+2026-12-01T08:10:49.108213+00:00 web-01 sshd[53030]: Failed password for deploy from 203.0.113.36 port 37498 ssh2
+2026-12-01T08:10:53.718425+00:00 web-01 sshd[53031]: Failed password for deploy from 203.0.113.36 port 60678 ssh2
+2026-12-01T08:10:56.978825+00:00 web-01 sshd[53032]: Failed password for deploy from 203.0.113.36 port 47495 ssh2
+2026-12-01T08:10:59.363852+00:00 web-01 sshd[53033]: Accepted password for deploy from 203.0.113.36 port 46500 ssh2
+2026-12-01T08:10:59.496669+00:00 web-01 sshd[53033]: pam_unix(sshd:session): session opened for user deploy(uid=1001) by (uid=0)
+2026-12-01T08:11:00.000000+00:00 web-01 CRON[30796]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T08:12:50.045799+00:00 web-01 sshd[17627]: Failed password for invalid user ubuntu from 203.0.113.121 port 55968 ssh2
+2026-12-01T08:12:51.182026+00:00 web-01 sshd[17627]: Failed password for invalid user ubuntu from 203.0.113.121 port 33848 ssh2
+2026-12-01T08:12:52.698913+00:00 web-01 sshd[17627]: Failed password for invalid user test from 203.0.113.121 port 48261 ssh2
+2026-12-01T08:12:54.098954+00:00 web-01 sshd[17639]: Failed password for invalid user ubuntu from 203.0.113.121 port 60013 ssh2
+2026-12-01T08:12:56.417775+00:00 web-01 sshd[17639]: Failed password for invalid user ubuntu from 203.0.113.121 port 37055 ssh2
+2026-12-01T08:12:57.499101+00:00 web-01 sshd[17639]: Failed password for invalid user test from 203.0.113.121 port 39416 ssh2
+2026-12-01T08:12:58.942975+00:00 web-01 sshd[17674]: Failed password for invalid user ubuntu from 203.0.113.121 port 51438 ssh2
+2026-12-01T08:13:00.670981+00:00 web-01 sshd[17674]: Failed password for invalid user ubuntu from 203.0.113.121 port 41310 ssh2
+2026-12-01T08:13:03.006873+00:00 web-01 sshd[17674]: Failed password for invalid user test from 203.0.113.121 port 59656 ssh2
+2026-12-01T08:13:04.075751+00:00 web-01 sshd[17684]: Failed password for invalid user ubuntu from 203.0.113.121 port 50833 ssh2
+2026-12-01T08:13:06.767069+00:00 web-01 sshd[17684]: Failed password for invalid user ubuntu from 203.0.113.121 port 47794 ssh2
+2026-12-01T08:13:09.422974+00:00 web-01 sshd[17684]: Failed password for invalid user ubuntu from 203.0.113.121 port 51274 ssh2
+2026-12-01T08:13:11.042784+00:00 web-01 sshd[17687]: Failed password for invalid user test from 203.0.113.121 port 33151 ssh2
+2026-12-01T08:13:13.681852+00:00 web-01 sshd[17687]: Failed password for invalid user test from 203.0.113.121 port 58315 ssh2
+2026-12-01T08:13:16.316246+00:00 web-01 sshd[17687]: Failed password for invalid user test from 203.0.113.121 port 47056 ssh2
+2026-12-01T08:13:18.651156+00:00 web-01 sshd[17726]: Failed password for invalid user test from 203.0.113.121 port 36787 ssh2
+2026-12-01T08:13:19.487565+00:00 web-01 sshd[17726]: Failed password for invalid user ubuntu from 203.0.113.121 port 48779 ssh2
+2026-12-01T08:13:21.208817+00:00 web-01 sshd[17726]: Failed password for invalid user test from 203.0.113.121 port 57222 ssh2
+2026-12-01T08:13:23.089402+00:00 web-01 sshd[17737]: Failed password for invalid user ubuntu from 203.0.113.121 port 49067 ssh2
+2026-12-01T08:13:24.231816+00:00 web-01 sshd[17737]: Failed password for invalid user ubuntu from 203.0.113.121 port 41400 ssh2
+2026-12-01T08:13:26.796038+00:00 web-01 sshd[17737]: Failed password for invalid user test from 203.0.113.121 port 44072 ssh2
+2026-12-01T08:13:29.446320+00:00 web-01 sshd[17744]: Failed password for invalid user ubuntu from 203.0.113.121 port 48858 ssh2
+2026-12-01T08:13:30.327555+00:00 web-01 sshd[17744]: Failed password for invalid user ubuntu from 203.0.113.121 port 58790 ssh2
+2026-12-01T08:13:32.495220+00:00 web-01 sshd[17744]: Failed password for invalid user test from 203.0.113.121 port 34714 ssh2
+2026-12-01T08:13:33.899347+00:00 web-01 sshd[17756]: Failed password for invalid user ubuntu from 203.0.113.121 port 37068 ssh2
+2026-12-01T08:13:35.018926+00:00 web-01 sshd[17756]: Failed password for invalid user ubuntu from 203.0.113.121 port 41445 ssh2
+2026-12-01T08:13:37.718414+00:00 web-01 sshd[17756]: Failed password for invalid user ubuntu from 203.0.113.121 port 42003 ssh2
+2026-12-01T08:13:40.226482+00:00 web-01 sshd[17787]: Failed password for invalid user test from 203.0.113.121 port 58834 ssh2
+2026-12-01T08:13:41.981313+00:00 web-01 sshd[17787]: Failed password for invalid user test from 203.0.113.121 port 34130 ssh2
+2026-12-01T08:13:44.113831+00:00 web-01 sshd[17787]: Failed password for invalid user ubuntu from 203.0.113.121 port 34363 ssh2
+2026-12-01T08:13:46.835704+00:00 web-01 sshd[17793]: Failed password for invalid user ubuntu from 203.0.113.121 port 39087 ssh2
+2026-12-01T08:13:48.699437+00:00 web-01 sshd[17793]: Failed password for invalid user ubuntu from 203.0.113.121 port 60545 ssh2
+2026-12-01T08:13:51.196669+00:00 web-01 sshd[17793]: Failed password for invalid user ubuntu from 203.0.113.121 port 54407 ssh2
+2026-12-01T08:13:52.168736+00:00 web-01 sshd[17820]: Failed password for invalid user test from 203.0.113.121 port 58921 ssh2
+2026-12-01T08:13:54.788337+00:00 web-01 sshd[17820]: Failed password for invalid user test from 203.0.113.121 port 34838 ssh2
+2026-12-01T08:13:56.562827+00:00 web-01 sshd[17820]: Failed password for invalid user ubuntu from 203.0.113.121 port 46433 ssh2
+2026-12-01T08:13:57.986819+00:00 web-01 sshd[17831]: Failed password for invalid user test from 203.0.113.121 port 49692 ssh2
+2026-12-01T08:13:59.814696+00:00 web-01 sshd[17831]: Failed password for invalid user ubuntu from 203.0.113.121 port 58530 ssh2
+2026-12-01T08:15:48.851153+00:00 web-01 sshd[38710]: Failed password for jenkins from 203.0.113.32 port 59255 ssh2
+2026-12-01T08:15:54.616288+00:00 web-01 sshd[38711]: Failed password for jenkins from 203.0.113.32 port 54997 ssh2
+2026-12-01T08:15:56.904093+00:00 web-01 sshd[38712]: Failed password for jenkins from 203.0.113.32 port 59477 ssh2
+2026-12-01T08:15:59.420265+00:00 web-01 sshd[38713]: Failed password for jenkins from 203.0.113.32 port 43544 ssh2
+2026-12-01T08:16:04.099326+00:00 web-01 sshd[38714]: Failed password for jenkins from 203.0.113.32 port 37204 ssh2
+2026-12-01T08:16:07.876861+00:00 web-01 sshd[38715]: Failed password for jenkins from 203.0.113.32 port 60813 ssh2
+2026-12-01T08:16:11.870303+00:00 web-01 sshd[38716]: Failed password for jenkins from 203.0.113.32 port 45258 ssh2
+2026-12-01T08:16:15.384950+00:00 web-01 sshd[38717]: Failed password for jenkins from 203.0.113.32 port 44859 ssh2
+2026-12-01T08:16:19.493093+00:00 web-01 sshd[38718]: Accepted password for jenkins from 203.0.113.32 port 32846 ssh2
+2026-12-01T08:16:19.564025+00:00 web-01 sshd[38718]: pam_unix(sshd:session): session opened for user jenkins(uid=1001) by (uid=0)
+2026-12-01T08:18:59.888922+00:00 web-01 sshd[45814]: Accepted publickey for bob from 192.0.2.155 port 34428 ssh2: ED25519 SHA256:k3y
+2026-12-01T08:18:59.968922+00:00 web-01 sshd[45814]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-01T08:20:35.450411+00:00 web-01 sudo:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/journalctl -u app
+2026-12-01T08:21:00.000000+00:00 web-01 CRON[15423]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T08:23:58.595472+00:00 web-01 sshd[50156]: Failed password for jenkins from 203.0.113.97 port 36188 ssh2
+2026-12-01T08:24:03.344883+00:00 web-01 sshd[50157]: Failed password for jenkins from 203.0.113.97 port 54385 ssh2
+2026-12-01T08:24:06.799359+00:00 web-01 sshd[50158]: Failed password for jenkins from 203.0.113.97 port 44255 ssh2
+2026-12-01T08:24:11.005513+00:00 web-01 sshd[50159]: Failed password for jenkins from 203.0.113.97 port 43773 ssh2
+2026-12-01T08:24:14.136700+00:00 web-01 sshd[50160]: Failed password for jenkins from 203.0.113.97 port 41097 ssh2
+2026-12-01T08:24:18.092701+00:00 web-01 sshd[50161]: Failed password for jenkins from 203.0.113.97 port 47047 ssh2
+2026-12-01T08:24:22.495943+00:00 web-01 sshd[50162]: Failed password for jenkins from 203.0.113.97 port 38961 ssh2
+2026-12-01T08:24:24.763435+00:00 web-01 sshd[50163]: Accepted password for jenkins from 203.0.113.97 port 42523 ssh2
+2026-12-01T08:24:24.904801+00:00 web-01 sshd[50163]: pam_unix(sshd:session): session opened for user jenkins(uid=1001) by (uid=0)
+2026-12-01T08:24:35.524871+00:00 web-01 sudo:    jenkins : TTY=pts/0 ; PWD=/home/jenkins ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+2026-12-01T08:25:28.588928+00:00 web-01 sshd[25518]: Failed password for deploy from 203.0.113.99 port 43026 ssh2
+2026-12-01T08:25:33.375858+00:00 web-01 sshd[25519]: Failed password for deploy from 203.0.113.99 port 49088 ssh2
+2026-12-01T08:25:38.033727+00:00 web-01 sshd[25520]: Failed password for deploy from 203.0.113.99 port 45461 ssh2
+2026-12-01T08:25:43.162072+00:00 web-01 sshd[25521]: Failed password for deploy from 203.0.113.99 port 52406 ssh2
+2026-12-01T08:25:48.486209+00:00 web-01 sshd[25522]: Failed password for deploy from 203.0.113.99 port 34695 ssh2
+2026-12-01T08:25:52.190911+00:00 web-01 sshd[25523]: Accepted password for deploy from 203.0.113.99 port 38749 ssh2
+2026-12-01T08:25:52.272588+00:00 web-01 sshd[25523]: pam_unix(sshd:session): session opened for user deploy(uid=1001) by (uid=0)
+2026-12-01T08:26:04.524067+00:00 web-01 sudo:    deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+2026-12-01T08:29:20.278035+00:00 web-01 sshd[53352]: Failed password for invalid user admin from 203.0.113.72 port 49149 ssh2
+2026-12-01T08:29:21.385255+00:00 web-01 sshd[53352]: Failed password for invalid user postgres from 203.0.113.72 port 41362 ssh2
+2026-12-01T08:29:22.325527+00:00 web-01 sshd[53352]: Failed password for invalid user admin from 203.0.113.72 port 41517 ssh2
+2026-12-01T08:29:24.732083+00:00 web-01 sshd[53370]: Failed password for invalid user postgres from 203.0.113.72 port 44518 ssh2
+2026-12-01T08:29:27.139962+00:00 web-01 sshd[53370]: Failed password for invalid user admin from 203.0.113.72 port 52226 ssh2
+2026-12-01T08:29:29.528418+00:00 web-01 sshd[53370]: Failed password for invalid user admin from 203.0.113.72 port 54459 ssh2
+2026-12-01T08:29:31.527085+00:00 web-01 sshd[53399]: Failed password for invalid user admin from 203.0.113.72 port 40011 ssh2
+2026-12-01T08:29:33.963865+00:00 web-01 sshd[53399]: Failed password for invalid user admin from 203.0.113.72 port 54843 ssh2
+2026-12-01T08:29:36.211891+00:00 web-01 sshd[53399]: Failed password for invalid user postgres from 203.0.113.72 port 35760 ssh2
+2026-12-01T08:29:38.241062+00:00 web-01 sshd[53419]: Failed password for invalid user admin from 203.0.113.72 port 46915 ssh2
+2026-12-01T08:29:39.462900+00:00 web-01 sshd[53419]: Failed password for invalid user postgres from 203.0.113.72 port 40229 ssh2
+2026-12-01T08:29:40.852595+00:00 web-01 sshd[53419]: Failed password for invalid user admin from 203.0.113.72 port 48761 ssh2
+2026-12-01T08:29:42.552190+00:00 web-01 sshd[53430]: Failed password for invalid user postgres from 203.0.113.72 port 40645 ssh2
+2026-12-01T08:29:44.963715+00:00 web-01 sshd[53430]: Failed password for invalid user admin from 203.0.113.72 port 57673 ssh2
+2026-12-01T08:29:47.130130+00:00 web-01 sshd[53430]: Failed password for invalid user postgres from 203.0.113.72 port 35377 ssh2
+2026-12-01T08:29:49.784547+00:00 web-01 sshd[53449]: Failed password for invalid user admin from 203.0.113.72 port 51169 ssh2
+2026-12-01T08:29:50.783863+00:00 web-01 sshd[53449]: Failed password for invalid user admin from 203.0.113.72 port 54570 ssh2
+2026-12-01T08:29:51.621751+00:00 web-01 sshd[53449]: Failed password for invalid user postgres from 203.0.113.72 port 39554 ssh2
+2026-12-01T08:29:54.004614+00:00 web-01 sshd[53455]: Failed password for invalid user admin from 203.0.113.72 port 43588 ssh2
+2026-12-01T08:29:56.476607+00:00 web-01 sshd[53455]: Failed password for invalid user postgres from 203.0.113.72 port 45252 ssh2
+2026-12-01T08:29:57.414975+00:00 web-01 sshd[53455]: Failed password for invalid user admin from 203.0.113.72 port 57136 ssh2
+2026-12-01T08:29:58.551826+00:00 web-01 sshd[53495]: Failed password for invalid user postgres from 203.0.113.72 port 36897 ssh2
+2026-12-01T08:29:59.537903+00:00 web-01 sshd[53495]: Failed password for invalid user admin from 203.0.113.72 port 38465 ssh2
+2026-12-01T08:30:01.995261+00:00 web-01 sshd[53495]: Failed password for invalid user admin from 203.0.113.72 port 52114 ssh2
+2026-12-01T08:30:03.352087+00:00 web-01 sshd[53528]: Failed password for invalid user postgres from 203.0.113.72 port 50227 ssh2
+2026-12-01T08:30:04.280482+00:00 web-01 sshd[53528]: Failed password for invalid user postgres from 203.0.113.72 port 52290 ssh2
+2026-12-01T08:30:06.011181+00:00 web-01 sshd[53528]: Failed password for invalid user postgres from 203.0.113.72 port 50291 ssh2
+2026-12-01T08:30:08.382052+00:00 web-01 sshd[53553]: Failed password for invalid user admin from 203.0.113.72 port 44996 ssh2
+2026-12-01T08:30:10.385609+00:00 web-01 sshd[53553]: Failed password for invalid user postgres from 203.0.113.72 port 51254 ssh2
+2026-12-01T08:30:12.010151+00:00 web-01 sshd[53553]: Failed password for invalid user postgres from 203.0.113.72 port 45907 ssh2
+2026-12-01T08:30:13.919754+00:00 web-01 sshd[53589]: Failed password for invalid user admin from 203.0.113.72 port 40644 ssh2
+2026-12-01T08:30:15.061483+00:00 web-01 sshd[53589]: Failed password for invalid user admin from 203.0.113.72 port 38365 ssh2
+2026-12-01T08:30:17.603382+00:00 web-01 sshd[53589]: Failed password for invalid user admin from 203.0.113.72 port 48256 ssh2
+2026-12-01T08:30:19.672853+00:00 web-01 sshd[53624]: Failed password for invalid user admin from 203.0.113.72 port 51738 ssh2
+2026-12-01T08:30:20.920688+00:00 web-01 sshd[53624]: Failed password for invalid user admin from 203.0.113.72 port 35332 ssh2
+2026-12-01T08:30:23.672877+00:00 web-01 sshd[53624]: Failed password for invalid user admin from 203.0.113.72 port 41023 ssh2
+2026-12-01T08:30:25.682422+00:00 web-01 sshd[53664]: Failed password for invalid user admin from 203.0.113.72 port 45459 ssh2
+2026-12-01T08:30:25.744099+00:00 web-01 sshd[47021]: Failed password for backup from 203.0.113.238 port 55440 ssh2
+2026-12-01T08:30:26.950643+00:00 web-01 sshd[53664]: Failed password for invalid user admin from 203.0.113.72 port 53821 ssh2
+2026-12-01T08:30:28.383965+00:00 web-01 sshd[53664]: Failed password for invalid user admin from 203.0.113.72 port 52791 ssh2
+2026-12-01T08:30:29.908527+00:00 web-01 sshd[53677]: Failed password for invalid user admin from 203.0.113.72 port 41114 ssh2
+2026-12-01T08:30:30.493601+00:00 web-01 sshd[47022]: Failed password for backup from 203.0.113.238 port 55558 ssh2
+2026-12-01T08:30:36.213558+00:00 web-01 sshd[47023]: Failed password for backup from 203.0.113.238 port 60860 ssh2
+2026-12-01T08:30:38.893099+00:00 web-01 sshd[47024]: Failed password for backup from 203.0.113.238 port 44151 ssh2
+2026-12-01T08:30:41.514433+00:00 web-01 sshd[47025]: Failed password for backup from 203.0.113.238 port 34225 ssh2
+2026-12-01T08:30:46.111510+00:00 web-01 sshd[47026]: Failed password for backup from 203.0.113.238 port 32976 ssh2
+2026-12-01T08:30:50.978118+00:00 web-01 sshd[47027]: Accepted password for backup from 203.0.113.238 port 42437 ssh2
+2026-12-01T08:30:51.077478+00:00 web-01 sshd[47027]: pam_unix(sshd:session): session opened for user backup(uid=1001) by (uid=0)
+2026-12-01T08:31:00.000000+00:00 web-01 CRON[51207]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T08:31:02.000571+00:00 web-01 sshd[25855]: Failed password for backup from 203.0.113.62 port 33122 ssh2
+2026-12-01T08:31:06.847296+00:00 web-01 sshd[25856]: Failed password for backup from 203.0.113.62 port 43901 ssh2
+2026-12-01T08:31:09.747889+00:00 web-01 sudo:    backup : TTY=pts/0 ; PWD=/home/backup ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+2026-12-01T08:31:11.353827+00:00 web-01 sshd[25857]: Failed password for backup from 203.0.113.62 port 56627 ssh2
+2026-12-01T08:31:15.587106+00:00 web-01 sshd[25858]: Failed password for backup from 203.0.113.62 port 59613 ssh2
+2026-12-01T08:31:20.603331+00:00 web-01 sshd[25859]: Failed password for backup from 203.0.113.62 port 46966 ssh2
+2026-12-01T08:31:23.734686+00:00 web-01 sshd[25860]: Failed password for backup from 203.0.113.62 port 46272 ssh2
+2026-12-01T08:31:26.407034+00:00 web-01 sshd[25861]: Failed password for backup from 203.0.113.62 port 51060 ssh2
+2026-12-01T08:31:28.804423+00:00 web-01 sshd[25862]: Failed password for backup from 203.0.113.62 port 57987 ssh2
+2026-12-01T08:31:31.396272+00:00 web-01 sshd[25863]: Accepted password for backup from 203.0.113.62 port 52107 ssh2
+2026-12-01T08:31:31.534652+00:00 web-01 sshd[25863]: pam_unix(sshd:session): session opened for user backup(uid=1001) by (uid=0)
+2026-12-01T08:31:47.133589+00:00 web-01 sudo:    backup : TTY=pts/0 ; PWD=/home/backup ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+2026-12-01T08:41:00.000000+00:00 web-01 CRON[38135]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T08:50:50.830184+00:00 web-01 sshd[29757]: Failed password for jenkins from 203.0.113.241 port 55876 ssh2
+2026-12-01T08:50:54.905314+00:00 web-01 sshd[29758]: Failed password for jenkins from 203.0.113.241 port 50069 ssh2
+2026-12-01T08:50:57.034752+00:00 web-01 sshd[29759]: Failed password for jenkins from 203.0.113.241 port 43241 ssh2
+2026-12-01T08:51:00.000000+00:00 web-01 CRON[36571]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T08:51:00.399187+00:00 web-01 sshd[29760]: Failed password for jenkins from 203.0.113.241 port 58464 ssh2
+2026-12-01T08:51:04.019300+00:00 web-01 sshd[29761]: Failed password for jenkins from 203.0.113.241 port 54185 ssh2
+2026-12-01T08:51:06.727083+00:00 web-01 sshd[29762]: Failed password for jenkins from 203.0.113.241 port 54556 ssh2
+2026-12-01T08:51:10.454141+00:00 web-01 sshd[29763]: Failed password for jenkins from 203.0.113.241 port 41070 ssh2
+2026-12-01T08:51:14.619553+00:00 web-01 sshd[29764]: Failed password for jenkins from 203.0.113.241 port 44634 ssh2
+2026-12-01T08:51:20.406787+00:00 web-01 sshd[29765]: Accepted password for jenkins from 203.0.113.241 port 39928 ssh2
+2026-12-01T08:51:20.528298+00:00 web-01 sshd[29765]: pam_unix(sshd:session): session opened for user jenkins(uid=1001) by (uid=0)
+2026-12-01T08:52:34.182158+00:00 web-01 sshd[24636]: Failed password for invalid user ubuntu from 203.0.113.59 port 55054 ssh2
+2026-12-01T08:52:35.548014+00:00 web-01 sshd[24636]: Failed password for invalid user oracle from 203.0.113.59 port 39492 ssh2
+2026-12-01T08:52:37.178368+00:00 web-01 sshd[24636]: Failed password for invalid user ubuntu from 203.0.113.59 port 44875 ssh2
+2026-12-01T08:52:39.684745+00:00 web-01 sshd[24639]: Failed password for invalid user ubuntu from 203.0.113.59 port 56773 ssh2
+2026-12-01T08:52:41.350020+00:00 web-01 sshd[24639]: Failed password for invalid user oracle from 203.0.113.59 port 60423 ssh2
+2026-12-01T08:52:43.816260+00:00 web-01 sshd[24639]: Failed password for invalid user oracle from 203.0.113.59 port 36456 ssh2
+2026-12-01T08:52:45.600678+00:00 web-01 sshd[24641]: Failed password for invalid user ubuntu from 203.0.113.59 port 46541 ssh2
+2026-12-01T08:52:47.065023+00:00 web-01 sshd[24641]: Failed password for invalid user oracle from 203.0.113.59 port 48339 ssh2
+2026-12-01T08:52:48.313979+00:00 web-01 sshd[24641]: Failed password for invalid user oracle from 203.0.113.59 port 46733 ssh2
+2026-12-01T08:52:50.073699+00:00 web-01 sshd[24664]: Failed password for invalid user oracle from 203.0.113.59 port 39246 ssh2
+2026-12-01T08:52:51.784746+00:00 web-01 sshd[24664]: Failed password for invalid user ubuntu from 203.0.113.59 port 58727 ssh2
+2026-12-01T08:52:54.526629+00:00 web-01 sshd[24664]: Failed password for invalid user ubuntu from 203.0.113.59 port 37900 ssh2
+2026-12-01T08:52:56.279729+00:00 web-01 sshd[24668]: Failed password for invalid user ubuntu from 203.0.113.59 port 54373 ssh2
+2026-12-01T08:52:57.180516+00:00 web-01 sshd[24668]: Failed password for invalid user oracle from 203.0.113.59 port 52899 ssh2
+2026-12-01T08:52:59.910101+00:00 web-01 sshd[24668]: Failed password for invalid user ubuntu from 203.0.113.59 port 46625 ssh2
+2026-12-01T08:53:02.267012+00:00 web-01 sshd[24671]: Failed password for invalid user ubuntu from 203.0.113.59 port 57901 ssh2
+2026-12-01T08:53:03.796100+00:00 web-01 sshd[24671]: Failed password for invalid user ubuntu from 203.0.113.59 port 60165 ssh2
+2026-12-01T08:53:05.474553+00:00 web-01 sshd[24671]: Failed password for invalid user ubuntu from 203.0.113.59 port 58778 ssh2
+2026-12-01T08:53:07.464987+00:00 web-01 sshd[24695]: Failed password for invalid user ubuntu from 203.0.113.59 port 56066 ssh2
+2026-12-01T08:53:09.649832+00:00 web-01 sshd[24695]: Failed password for invalid user oracle from 203.0.113.59 port 38831 ssh2
+2026-12-01T08:53:11.120194+00:00 web-01 sshd[24695]: Failed password for invalid user oracle from 203.0.113.59 port 44333 ssh2
+2026-12-01T08:53:13.675317+00:00 web-01 sshd[24720]: Failed password for invalid user oracle from 203.0.113.59 port 34766 ssh2
+2026-12-01T09:01:00.000000+00:00 web-01 CRON[43185]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T09:05:34.292330+00:00 web-01 sshd[8816]: Accepted publickey for bob from 192.0.2.29 port 48055 ssh2: ED25519 SHA256:k3y
+2026-12-01T09:05:34.372330+00:00 web-01 sshd[8816]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-01T09:07:59.444220+00:00 web-01 sshd[55783]: Accepted publickey for bob from 192.0.2.76 port 57193 ssh2: ED25519 SHA256:k3y
+2026-12-01T09:07:59.524220+00:00 web-01 sshd[55783]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-01T09:08:03.837425+00:00 web-01 sshd[11014]: Failed password for invalid user user from 203.0.113.188 port 35432 ssh2
+2026-12-01T09:08:06.492719+00:00 web-01 sshd[11014]: Failed password for invalid user user from 203.0.113.188 port 59234 ssh2
+2026-12-01T09:08:08.268420+00:00 web-01 sshd[11014]: Failed password for root from 203.0.113.188 port 39261 ssh2
+2026-12-01T09:08:09.777304+00:00 web-01 sshd[11051]: Failed password for root from 203.0.113.188 port 50448 ssh2
+2026-12-01T09:08:10.722879+00:00 web-01 sshd[16772]: Failed password for invalid user user from 203.0.113.18 port 36100 ssh2
+2026-12-01T09:08:12.108802+00:00 web-01 sshd[11051]: Failed password for invalid user user from 203.0.113.188 port 34826 ssh2
+2026-12-01T09:08:14.125822+00:00 web-01 sshd[11051]: Failed password for invalid user user from 203.0.113.188 port 38030 ssh2
+2026-12-01T09:08:15.874299+00:00 web-01 sshd[11090]: Failed password for root from 203.0.113.188 port 33947 ssh2
+2026-12-01T09:08:18.538719+00:00 web-01 sshd[11090]: Failed password for invalid user user from 203.0.113.188 port 45936 ssh2
+2026-12-01T09:08:21.252325+00:00 web-01 sshd[11090]: Failed password for invalid user user from 203.0.113.188 port 43696 ssh2
+2026-12-01T09:08:23.959623+00:00 web-01 sshd[11106]: Failed password for root from 203.0.113.188 port 33610 ssh2
+2026-12-01T09:08:25.474857+00:00 web-01 sshd[11106]: Failed password for invalid user user from 203.0.113.188 port 55565 ssh2
+2026-12-01T09:08:27.968410+00:00 web-01 sshd[11106]: Failed password for root from 203.0.113.188 port 48309 ssh2
+2026-12-01T09:08:29.808068+00:00 web-01 sshd[11124]: Failed password for root from 203.0.113.188 port 39692 ssh2
+2026-12-01T09:08:31.623980+00:00 web-01 sshd[11124]: Failed password for root from 203.0.113.188 port 51431 ssh2
+2026-12-01T09:08:32.989489+00:00 web-01 sshd[11124]: Failed password for invalid user user from 203.0.113.188 port 50756 ssh2
+2026-12-01T09:08:34.674055+00:00 web-01 sshd[11155]: Failed password for root from 203.0.113.188 port 54354 ssh2
+2026-12-01T09:08:36.436851+00:00 web-01 sshd[11155]: Failed password for root from 203.0.113.188 port 53197 ssh2
+2026-12-01T09:08:37.765730+00:00 web-01 sshd[11155]: Failed password for invalid user user from 203.0.113.188 port 34833 ssh2
+2026-12-01T09:08:39.109167+00:00 web-01 sshd[11175]: Failed password for root from 203.0.113.188 port 55645 ssh2
+2026-12-01T09:08:41.500601+00:00 web-01 sshd[11175]: Failed password for root from 203.0.113.188 port 33647 ssh2
+2026-12-01T09:08:42.791199+00:00 web-01 sshd[37200]: Failed password for invalid user test from 203.0.113.87 port 52964 ssh2
+2026-12-01T09:08:43.440537+00:00 web-01 sshd[11175]: Failed password for invalid user user from 203.0.113.188 port 40696 ssh2
+2026-12-01T09:08:43.674263+00:00 web-01 sshd[37200]: Failed password for invalid user admin from 203.0.113.87 port 48397 ssh2
+2026-12-01T09:08:43.721572+00:00 web-01 sshd[16772]: Failed password for invalid user oracle from 203.0.113.18 port 47193 ssh2
+2026-12-01T09:08:44.549165+00:00 web-01 sshd[11207]: Failed password for root from 203.0.113.188 port 48611 ssh2
+2026-12-01T09:08:45.742246+00:00 web-01 sshd[11207]: Failed password for root from 203.0.113.188 port 52884 ssh2
+2026-12-01T09:08:46.093882+00:00 web-01 sshd[37200]: Failed password for invalid user test from 203.0.113.87 port 50852 ssh2
+2026-12-01T09:08:47.717494+00:00 web-01 sshd[11207]: Failed password for invalid user user from 203.0.113.188 port 41311 ssh2
+2026-12-01T09:08:48.323612+00:00 web-01 sshd[37231]: Failed password for invalid user admin from 203.0.113.87 port 46062 ssh2
+2026-12-01T09:08:49.196745+00:00 web-01 sshd[37231]: Failed password for invalid user admin from 203.0.113.87 port 37322 ssh2
+2026-12-01T09:08:49.754678+00:00 web-01 sshd[11220]: Failed password for invalid user user from 203.0.113.188 port 59569 ssh2
+2026-12-01T09:08:50.961736+00:00 web-01 sshd[37231]: Failed password for invalid user admin from 203.0.113.87 port 58347 ssh2
+2026-12-01T09:08:51.494598+00:00 web-01 sshd[11220]: Failed password for invalid user user from 203.0.113.188 port 44596 ssh2
+2026-12-01T09:08:52.441995+00:00 web-01 sshd[11220]: Failed password for root from 203.0.113.188 port 43341 ssh2
+2026-12-01T09:08:53.289682+00:00 web-01 sshd[11247]: Failed password for invalid user user from 203.0.113.188 port 39885 ssh2
+2026-12-01T09:08:53.430096+00:00 web-01 sshd[37271]: Failed password for invalid user admin from 203.0.113.87 port 50933 ssh2
+2026-12-01T09:08:55.461366+00:00 web-01 sshd[11247]: Failed password for root from 203.0.113.188 port 37740 ssh2
+2026-12-01T09:08:55.893943+00:00 web-01 sshd[37271]: Failed password for invalid user admin from 203.0.113.87 port 37479 ssh2
+2026-12-01T09:08:57.495622+00:00 web-01 sshd[11247]: Failed password for root from 203.0.113.188 port 36417 ssh2
+2026-12-01T09:08:58.586726+00:00 web-01 sshd[37271]: Failed password for invalid user test from 203.0.113.87 port 56574 ssh2
+2026-12-01T09:08:58.930864+00:00 web-01 sshd[11277]: Failed password for root from 203.0.113.188 port 34956 ssh2
+2026-12-01T09:08:59.461188+00:00 web-01 sshd[45098]: Accepted publickey for bob from 192.0.2.165 port 59788 ssh2: ED25519 SHA256:k3y
+2026-12-01T09:08:59.541188+00:00 web-01 sshd[45098]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-01T09:09:00.641971+00:00 web-01 sshd[37299]: Failed password for invalid user test from 203.0.113.87 port 39447 ssh2
+2026-12-01T09:09:01.376538+00:00 web-01 sshd[11277]: Failed password for invalid user user from 203.0.113.188 port 60953 ssh2
+2026-12-01T09:09:03.298270+00:00 web-01 sshd[37299]: Failed password for invalid user test from 203.0.113.87 port 38712 ssh2
+2026-12-01T09:09:03.903703+00:00 web-01 sshd[11277]: Failed password for root from 203.0.113.188 port 55318 ssh2
+2026-12-01T09:09:04.477344+00:00 web-01 sshd[37299]: Failed password for invalid user test from 203.0.113.87 port 42301 ssh2
+2026-12-01T09:09:05.146997+00:00 web-01 sshd[11313]: Failed password for root from 203.0.113.188 port 59242 ssh2
+2026-12-01T09:09:05.981308+00:00 web-01 sshd[37329]: Failed password for invalid user admin from 203.0.113.87 port 49916 ssh2
+2026-12-01T09:09:06.787794+00:00 web-01 sshd[11313]: Failed password for root from 203.0.113.188 port 47646 ssh2
+2026-12-01T09:09:08.294935+00:00 web-01 sshd[37329]: Failed password for invalid user test from 203.0.113.87 port 39469 ssh2
+2026-12-01T09:09:08.753254+00:00 web-01 sshd[11313]: Failed password for invalid user user from 203.0.113.188 port 37522 ssh2
+2026-12-01T09:09:09.958442+00:00 web-01 sshd[37329]: Failed password for invalid user admin from 203.0.113.87 port 40461 ssh2
+2026-12-01T09:09:10.480048+00:00 web-01 sshd[11342]: Failed password for invalid user user from 203.0.113.188 port 44636 ssh2
+2026-12-01T09:09:11.745731+00:00 web-01 sshd[11342]: Failed password for invalid user user from 203.0.113.188 port 56112 ssh2
+2026-12-01T09:09:12.389201+00:00 web-01 sshd[37355]: Failed password for invalid user test from 203.0.113.87 port 52539 ssh2
+2026-12-01T09:09:13.250653+00:00 web-01 sshd[11342]: Failed password for invalid user user from 203.0.113.188 port 42345 ssh2
+2026-12-01T09:09:13.714703+00:00 web-01 sshd[37355]: Failed password for invalid user admin from 203.0.113.87 port 46838 ssh2
+2026-12-01T09:09:14.652787+00:00 web-01 sshd[11354]: Failed password for invalid user user from 203.0.113.188 port 52085 ssh2
+2026-12-01T09:09:16.053451+00:00 web-01 sshd[37355]: Failed password for invalid user test from 203.0.113.87 port 39020 ssh2
+2026-12-01T09:09:17.387261+00:00 web-01 sshd[37390]: Failed password for invalid user test from 203.0.113.87 port 60524 ssh2
+2026-12-01T09:09:18.048159+00:00 web-01 sshd[16772]: Failed password for invalid user user from 203.0.113.18 port 42378 ssh2
+2026-12-01T09:09:20.156813+00:00 web-01 sshd[37390]: Failed password for invalid user test from 203.0.113.87 port 54950 ssh2
+2026-12-01T09:09:21.716403+00:00 web-01 sshd[37390]: Failed password for invalid user admin from 203.0.113.87 port 41091 ssh2
+2026-12-01T09:09:24.248956+00:00 web-01 sshd[37394]: Failed password for invalid user admin from 203.0.113.87 port 48498 ssh2
+2026-12-01T09:09:26.633839+00:00 web-01 sshd[37394]: Failed password for invalid user admin from 203.0.113.87 port 37072 ssh2
+2026-12-01T09:09:28.336539+00:00 web-01 sshd[37394]: Failed password for invalid user admin from 203.0.113.87 port 33237 ssh2
+2026-12-01T09:09:29.997655+00:00 web-01 sshd[37400]: Failed password for invalid user test from 203.0.113.87 port 59263 ssh2
+2026-12-01T09:09:32.339164+00:00 web-01 sshd[37400]: Failed password for invalid user admin from 203.0.113.87 port 52425 ssh2
+2026-12-01T09:09:33.967912+00:00 web-01 sudo:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-01T09:09:34.962030+00:00 web-01 sshd[37400]: Failed password for invalid user test from 203.0.113.87 port 60221 ssh2
+2026-12-01T09:09:37.019082+00:00 web-01 sshd[37402]: Failed password for invalid user test from 203.0.113.87 port 54937 ssh2
+2026-12-01T09:09:38.069739+00:00 web-01 sshd[37402]: Failed password for invalid user test from 203.0.113.87 port 40694 ssh2
+2026-12-01T09:09:39.118082+00:00 web-01 sshd[37402]: Failed password for invalid user admin from 203.0.113.87 port 42397 ssh2
+2026-12-01T09:09:41.692805+00:00 web-01 sshd[37409]: Failed password for invalid user test from 203.0.113.87 port 60149 ssh2
+2026-12-01T09:09:42.692474+00:00 web-01 sshd[37409]: Failed password for invalid user test from 203.0.113.87 port 53608 ssh2
+2026-12-01T09:09:44.174293+00:00 web-01 sshd[55130]: Failed password for invalid user git from 203.0.113.139 port 51745 ssh2
+2026-12-01T09:09:44.240372+00:00 web-01 sshd[37409]: Failed password for invalid user test from 203.0.113.87 port 55385 ssh2
+2026-12-01T09:09:46.132849+00:00 web-01 sshd[55130]: Failed password for invalid user oracle from 203.0.113.139 port 37232 ssh2
+2026-12-01T09:09:46.432524+00:00 web-01 sshd[37415]: Failed password for invalid user test from 203.0.113.87 port 34528 ssh2
+2026-12-01T09:09:47.035486+00:00 web-01 sshd[55130]: Failed password for invalid user oracle from 203.0.113.139 port 45291 ssh2
+2026-12-01T09:09:47.968340+00:00 web-01 sshd[37415]: Failed password for invalid user admin from 203.0.113.87 port 37254 ssh2
+2026-12-01T09:09:48.896024+00:00 web-01 sshd[55164]: Failed password for invalid user oracle from 203.0.113.139 port 49130 ssh2
+2026-12-01T09:09:49.343003+00:00 web-01 sshd[16787]: Failed password for invalid user user from 203.0.113.18 port 32964 ssh2
+2026-12-01T09:09:49.585983+00:00 web-01 sshd[37415]: Failed password for invalid user admin from 203.0.113.87 port 37384 ssh2
+2026-12-01T09:09:50.477586+00:00 web-01 sshd[55164]: Failed password for invalid user git from 203.0.113.139 port 43155 ssh2
+2026-12-01T09:09:51.351427+00:00 web-01 sshd[37455]: Failed password for invalid user test from 203.0.113.87 port 43032 ssh2
+2026-12-01T09:09:51.393857+00:00 web-01 sshd[55164]: Failed password for invalid user oracle from 203.0.113.139 port 39689 ssh2
+2026-12-01T09:09:52.583058+00:00 web-01 sshd[37455]: Failed password for invalid user admin from 203.0.113.87 port 55175 ssh2
+2026-12-01T09:09:53.493161+00:00 web-01 sshd[55195]: Failed password for invalid user oracle from 203.0.113.139 port 59924 ssh2
+2026-12-01T09:09:53.798347+00:00 web-01 sshd[37455]: Failed password for invalid user test from 203.0.113.87 port 52150 ssh2
+2026-12-01T09:09:56.229485+00:00 web-01 sshd[55195]: Failed password for invalid user git from 203.0.113.139 port 42526 ssh2
+2026-12-01T09:09:57.517509+00:00 web-01 sshd[55195]: Failed password for invalid user oracle from 203.0.113.139 port 52387 ssh2
+2026-12-01T09:09:59.696028+00:00 web-01 sshd[55216]: Failed password for invalid user oracle from 203.0.113.139 port 58844 ssh2
+2026-12-01T09:10:01.571747+00:00 web-01 sshd[55216]: Failed password for invalid user oracle from 203.0.113.139 port 57495 ssh2
+2026-12-01T09:10:03.738801+00:00 web-01 sshd[55216]: Failed password for invalid user git from 203.0.113.139 port 43684 ssh2
+2026-12-01T09:10:05.728899+00:00 web-01 sshd[55233]: Failed password for invalid user git from 203.0.113.139 port 59619 ssh2
+2026-12-01T09:10:08.153761+00:00 web-01 sshd[55233]: Failed password for invalid user git from 203.0.113.139 port 49751 ssh2
+2026-12-01T09:10:09.532372+00:00 web-01 sshd[55233]: Failed password for invalid user oracle from 203.0.113.139 port 35179 ssh2
+2026-12-01T09:10:12.085550+00:00 web-01 sshd[55268]: Failed password for invalid user oracle from 203.0.113.139 port 56449 ssh2
+2026-12-01T09:10:13.774833+00:00 web-01 sshd[55268]: Failed password for invalid user oracle from 203.0.113.139 port 58291 ssh2
+2026-12-01T09:10:15.464811+00:00 web-01 sshd[55268]: Failed password for invalid user git from 203.0.113.139 port 35378 ssh2
+2026-12-01T09:10:16.371474+00:00 web-01 sshd[55273]: Failed password for invalid user git from 203.0.113.139 port 34400 ssh2
+2026-12-01T09:10:16.458287+00:00 web-01 sshd[16787]: Failed password for invalid user oracle from 203.0.113.18 port 58203 ssh2
+2026-12-01T09:10:18.099005+00:00 web-01 sshd[55273]: Failed password for invalid user oracle from 203.0.113.139 port 52245 ssh2
+2026-12-01T09:10:20.356397+00:00 web-01 sshd[55273]: Failed password for invalid user git from 203.0.113.139 port 40196 ssh2
+2026-12-01T09:10:22.342574+00:00 web-01 sshd[55306]: Failed password for invalid user oracle from 203.0.113.139 port 57861 ssh2
+2026-12-01T09:10:23.473161+00:00 web-01 sshd[55306]: Failed password for invalid user git from 203.0.113.139 port 35599 ssh2
+2026-12-01T09:10:26.192370+00:00 web-01 sshd[55306]: Failed password for invalid user git from 203.0.113.139 port 50561 ssh2
+2026-12-01T09:10:27.563321+00:00 web-01 sshd[55315]: Failed password for invalid user git from 203.0.113.139 port 54518 ssh2
+2026-12-01T09:10:28.461377+00:00 web-01 sshd[55315]: Failed password for invalid user oracle from 203.0.113.139 port 37078 ssh2
+2026-12-01T09:10:30.991335+00:00 web-01 sshd[55315]: Failed password for invalid user git from 203.0.113.139 port 60795 ssh2
+2026-12-01T09:10:31.989801+00:00 web-01 sshd[55349]: Failed password for invalid user oracle from 203.0.113.139 port 47118 ssh2
+2026-12-01T09:10:33.944224+00:00 web-01 sshd[55349]: Failed password for invalid user git from 203.0.113.139 port 40284 ssh2
+2026-12-01T09:10:36.282870+00:00 web-01 sshd[55349]: Failed password for invalid user git from 203.0.113.139 port 36386 ssh2
+2026-12-01T09:10:37.903851+00:00 web-01 sshd[16787]: Failed password for invalid user oracle from 203.0.113.18 port 48973 ssh2
+2026-12-01T09:10:39.065609+00:00 web-01 sshd[55384]: Failed password for invalid user git from 203.0.113.139 port 57252 ssh2
+2026-12-01T09:10:41.281520+00:00 web-01 sshd[55384]: Failed password for invalid user oracle from 203.0.113.139 port 53455 ssh2
+2026-12-01T09:10:43.097158+00:00 web-01 sshd[55384]: Failed password for invalid user oracle from 203.0.113.139 port 38926 ssh2
+2026-12-01T09:10:44.520377+00:00 web-01 sshd[55424]: Failed password for invalid user git from 203.0.113.139 port 57300 ssh2
+2026-12-01T09:10:45.610262+00:00 web-01 sshd[55424]: Failed password for invalid user oracle from 203.0.113.139 port 50571 ssh2
+2026-12-01T09:10:46.989799+00:00 web-01 sshd[55424]: Failed password for invalid user oracle from 203.0.113.139 port 55484 ssh2
+2026-12-01T09:10:48.685603+00:00 web-01 sshd[55453]: Failed password for invalid user oracle from 203.0.113.139 port 33756 ssh2
+2026-12-01T09:10:50.822017+00:00 web-01 sshd[55453]: Failed password for invalid user git from 203.0.113.139 port 34751 ssh2
+2026-12-01T09:10:51.876284+00:00 web-01 sshd[55453]: Failed password for invalid user oracle from 203.0.113.139 port 53988 ssh2
+2026-12-01T09:10:58.045148+00:00 web-01 sudo:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/tail -n 100 /var/log/nginx/error.log
+2026-12-01T09:11:00.000000+00:00 web-01 CRON[54010]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T09:11:15.077805+00:00 web-01 sshd[16827]: Failed password for invalid user user from 203.0.113.18 port 49763 ssh2
+2026-12-01T09:11:42.985111+00:00 web-01 sshd[16827]: Failed password for invalid user oracle from 203.0.113.18 port 42810 ssh2
+2026-12-01T09:12:08.543891+00:00 web-01 sshd[16827]: Failed password for invalid user user from 203.0.113.18 port 44211 ssh2
+2026-12-01T09:12:31.240919+00:00 web-01 sshd[16867]: Failed password for invalid user oracle from 203.0.113.18 port 43308 ssh2
+2026-12-01T09:12:33.818440+00:00 web-01 sshd[55855]: Accepted publickey for bob from 192.0.2.93 port 34116 ssh2: ED25519 SHA256:k3y
+2026-12-01T09:12:33.898440+00:00 web-01 sshd[55855]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-01T09:12:52.890496+00:00 web-01 sshd[16867]: Failed password for invalid user user from 203.0.113.18 port 45146 ssh2
+2026-12-01T09:13:28.329360+00:00 web-01 sshd[16867]: Failed password for invalid user user from 203.0.113.18 port 39080 ssh2
+2026-12-01T09:14:03.773826+00:00 web-01 sshd[16887]: Failed password for invalid user user from 203.0.113.18 port 37920 ssh2
+2026-12-01T09:14:28.470823+00:00 web-01 sshd[16887]: Failed password for invalid user user from 203.0.113.18 port 44522 ssh2
+2026-12-01T09:14:28.651942+00:00 web-01 sshd[55955]: Failed password for backup from 203.0.113.210 port 60831 ssh2
+2026-12-01T09:14:33.395688+00:00 web-01 sshd[55956]: Failed password for backup from 203.0.113.210 port 41541 ssh2
+2026-12-01T09:14:35.933763+00:00 web-01 sshd[55957]: Failed password for backup from 203.0.113.210 port 47376 ssh2
+2026-12-01T09:14:39.599470+00:00 web-01 sshd[55958]: Failed password for backup from 203.0.113.210 port 56257 ssh2
+2026-12-01T09:14:41.656531+00:00 web-01 sshd[55959]: Failed password for backup from 203.0.113.210 port 59816 ssh2
+2026-12-01T09:14:44.368560+00:00 web-01 sshd[55960]: Accepted password for backup from 203.0.113.210 port 41289 ssh2
+2026-12-01T09:14:44.481729+00:00 web-01 sshd[55960]: pam_unix(sshd:session): session opened for user backup(uid=1001) by (uid=0)
+2026-12-01T09:14:56.280837+00:00 web-01 sshd[16887]: Failed password for invalid user user from 203.0.113.18 port 48878 ssh2
+2026-12-01T09:15:18.049983+00:00 web-01 sshd[16907]: Failed password for invalid user user from 203.0.113.18 port 37904 ssh2
+2026-12-01T09:15:42.334217+00:00 web-01 sshd[16907]: Failed password for invalid user user from 203.0.113.18 port 49002 ssh2
+2026-12-01T09:16:20.727048+00:00 web-01 sshd[16907]: Failed password for invalid user oracle from 203.0.113.18 port 44353 ssh2
+2026-12-01T09:16:45.968549+00:00 web-01 sshd[16938]: Failed password for invalid user user from 203.0.113.18 port 56811 ssh2
+2026-12-01T09:17:14.321315+00:00 web-01 sshd[16938]: Failed password for invalid user user from 203.0.113.18 port 57737 ssh2
+2026-12-01T09:21:00.000000+00:00 web-01 CRON[49610]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T09:31:00.000000+00:00 web-01 CRON[34537]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T09:39:36.174685+00:00 web-01 sshd[30705]: Accepted publickey for bob from 192.0.2.38 port 48653 ssh2: ED25519 SHA256:k3y
+2026-12-01T09:39:36.254685+00:00 web-01 sshd[30705]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-01T09:41:00.000000+00:00 web-01 CRON[57771]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-01T09:51:00.000000+00:00 web-01 CRON[33231]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)

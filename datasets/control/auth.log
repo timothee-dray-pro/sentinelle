@@ -1,0 +1,46 @@
+2026-12-02T08:01:00.000000+00:00 web-01 CRON[7450]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T08:11:00.000000+00:00 web-01 CRON[38962]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T08:13:32.832649+00:00 web-01 sshd[18441]: Accepted publickey for bob from 198.51.100.2 port 40725 ssh2: ED25519 SHA256:k3y
+2026-12-02T08:13:32.912649+00:00 web-01 sshd[18441]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-02T08:21:00.000000+00:00 web-01 CRON[23612]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T08:22:11.817377+00:00 web-01 sshd[9027]: Accepted publickey for alice from 192.0.2.9 port 47495 ssh2: ED25519 SHA256:k3y
+2026-12-02T08:22:11.897377+00:00 web-01 sshd[9027]: pam_unix(sshd:session): session opened for user alice(uid=1000) by (uid=0)
+2026-12-02T08:23:21.322901+00:00 web-01 sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-02T08:24:45.789050+00:00 web-01 sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/journalctl -u app
+2026-12-02T08:25:22.341031+00:00 web-01 sshd[51362]: Failed password for monitoring from 192.0.2.27 port 43246 ssh2
+2026-12-02T08:25:26.383197+00:00 web-01 sshd[51363]: Failed password for monitoring from 192.0.2.27 port 36008 ssh2
+2026-12-02T08:25:30.516289+00:00 web-01 sshd[51364]: Failed password for monitoring from 192.0.2.27 port 45483 ssh2
+2026-12-02T08:25:34.595942+00:00 web-01 sshd[51365]: Failed password for monitoring from 192.0.2.27 port 44318 ssh2
+2026-12-02T08:25:38.870476+00:00 web-01 sshd[51366]: Failed password for monitoring from 192.0.2.27 port 60195 ssh2
+2026-12-02T08:25:42.668567+00:00 web-01 sshd[51367]: Failed password for monitoring from 192.0.2.27 port 41529 ssh2
+2026-12-02T08:25:46.711572+00:00 web-01 sshd[51368]: Failed password for monitoring from 192.0.2.27 port 52125 ssh2
+2026-12-02T08:25:50.969807+00:00 web-01 sshd[51369]: Failed password for monitoring from 192.0.2.27 port 41834 ssh2
+2026-12-02T08:25:54.515923+00:00 web-01 sshd[51370]: Failed password for monitoring from 192.0.2.27 port 44514 ssh2
+2026-12-02T08:25:58.918587+00:00 web-01 sshd[51371]: Failed password for monitoring from 192.0.2.27 port 49074 ssh2
+2026-12-02T08:26:02.615486+00:00 web-01 sshd[51372]: Failed password for monitoring from 192.0.2.27 port 47257 ssh2
+2026-12-02T08:26:06.570275+00:00 web-01 sshd[51373]: Failed password for monitoring from 192.0.2.27 port 57546 ssh2
+2026-12-02T08:31:00.000000+00:00 web-01 CRON[27769]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T08:41:00.000000+00:00 web-01 CRON[5502]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T08:51:00.000000+00:00 web-01 CRON[20867]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T09:01:00.000000+00:00 web-01 CRON[26678]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T09:01:29.595011+00:00 web-01 sshd[29996]: Accepted publickey for bob from 198.51.100.126 port 58227 ssh2: ED25519 SHA256:k3y
+2026-12-02T09:01:29.675011+00:00 web-01 sshd[29996]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-02T09:02:01.892014+00:00 web-01 sudo:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+2026-12-02T09:03:06.586221+00:00 web-01 sshd[34631]: Accepted publickey for bob from 198.51.100.94 port 39888 ssh2: ED25519 SHA256:k3y
+2026-12-02T09:03:06.666221+00:00 web-01 sshd[34631]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-02T09:03:30.815495+00:00 web-01 sudo:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-02T09:04:09.045803+00:00 web-01 sudo:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+2026-12-02T09:05:32.311244+00:00 web-01 sudo:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/tail -n 100 /var/log/nginx/error.log
+2026-12-02T09:11:00.000000+00:00 web-01 CRON[13522]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T09:21:00.000000+00:00 web-01 CRON[50989]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T09:31:00.000000+00:00 web-01 CRON[4118]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T09:41:00.000000+00:00 web-01 CRON[23127]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T09:48:23.655409+00:00 web-01 sshd[7308]: Accepted publickey for bob from 192.0.2.127 port 55956 ssh2: ED25519 SHA256:k3y
+2026-12-02T09:48:23.735409+00:00 web-01 sshd[7308]: pam_unix(sshd:session): session opened for user bob(uid=1000) by (uid=0)
+2026-12-02T09:49:51.723175+00:00 web-01 sudo:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/journalctl -u app
+2026-12-02T09:50:35.714926+00:00 web-01 sshd[34277]: Accepted publickey for alice from 198.51.100.228 port 45554 ssh2: ED25519 SHA256:k3y
+2026-12-02T09:50:35.794926+00:00 web-01 sshd[34277]: pam_unix(sshd:session): session opened for user alice(uid=1000) by (uid=0)
+2026-12-02T09:51:00.000000+00:00 web-01 CRON[4564]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-12-02T09:51:17.572416+00:00 web-01 sudo:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/tail -n 100 /var/log/nginx/error.log
+2026-12-02T09:52:13.371165+00:00 web-01 sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/journalctl -u app
+2026-12-02T09:53:42.145745+00:00 web-01 sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/tail -n 100 /var/log/nginx/error.log
