@@ -21,7 +21,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:rules": "vitest run test/rules",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "latency": "tsx src/cli/latency.ts"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "9.3.0",
