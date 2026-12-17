@@ -1,6 +1,6 @@
 # Build context: repository root (the image needs db/migrations).
 # docker build -f server/Dockerfile .
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app/server
 COPY server/package.json server/package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
@@ -8,7 +8,7 @@ COPY server/tsconfig.json server/tsconfig.build.json ./
 COPY server/src ./src
 RUN npm run build && npm prune --omit=dev --ignore-scripts
 
-FROM node:24-alpine
+FROM node:25-alpine
 ENV NODE_ENV=production RULES_DIR=/app/server/rules MIGRATIONS_DIR=/app/db/migrations
 WORKDIR /app/server
 COPY --from=build /app/server/node_modules ./node_modules
