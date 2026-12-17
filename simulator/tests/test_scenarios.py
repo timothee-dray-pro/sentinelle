@@ -93,3 +93,12 @@ def test_random_ip_respects_exclusions() -> None:
     assert cat.is_documentation_ip("192.0.2.1")
     assert not cat.is_documentation_ip("10.0.0.1")
     assert not cat.is_documentation_ip("nope")
+
+
+@pytest.mark.parametrize("scenario_id", sorted(SCENARIOS))
+def test_every_scenario_survives_many_live_seeds(scenario_id: str) -> None:
+    # The live simulator uses an unseeded RNG: a sample size drawn above the size of a
+    # catalog list made directory-scan fail about once in 31 runs (HTTP 500).
+    for seed in range(300):
+        for variant in SCENARIOS[scenario_id].variants:
+            assert run_scenario(scenario_id, random.Random(seed), START, "203.0.113.12", variant=variant)

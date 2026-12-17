@@ -136,7 +136,9 @@ def _directory_scan(ctx: ScenarioContext) -> list[RawLine]:
     agent = rng.choice(cat.ATTACK_AGENTS[1:3])
     slow = ctx.variant == "slow"
     lines: list[RawLine] = []
-    for path in rng.sample(cat.SCAN_WORDLIST, rng.randint(40, 70)):
+    # Never ask for more paths than the wordlist holds (random.sample would raise).
+    count = min(rng.randint(40, 70), len(cat.SCAN_WORDLIST))
+    for path in rng.sample(cat.SCAN_WORDLIST, count):
         ts = clock.tick(4, 8) if slow else clock.tick(0.05, 0.4)
         if path in _FORBIDDEN:
             status, size = 403, 153
