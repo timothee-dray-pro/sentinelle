@@ -24,3 +24,9 @@ updates:
     directories: ["/server", "/dashboard", "/agent", "/simulator"]
     schedule:
       interval: monthly
+    ignore:
+      # Images Node : versions LTS uniquement. Node 25 est une version « Current »
+      # sans LTS (fin de vie le 2026-06-01). À partir de Node 26, chaque version
+      # majeure devient LTS (calendrier nodejs/Release), il n'y a donc rien d'autre à exclure.
+      - dependency-name: "node"
+        versions: [">= 25, < 26"]
